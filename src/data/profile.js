@@ -277,22 +277,12 @@ export const certifications = [
   {
     provider: 'Coursera',
     items: [
-      {
-        title: 'Google Technical Support Fundamentals',
-        badge: '',
-        url: 'https://www.coursera.org/account/accomplishments/verify/OR5QGW1J4JR0',
-      },
+      { title: 'Google Technical Support Fundamentals', badge: '', url: '' },
       { title: 'Introduction to Automotive Embedded Systems', badge: '', url: '' },
     ],
   },
   {
     provider: 'IBM',
-    items: [
-      {
-        title: 'Python for Data Science, AI & Development',
-        badge: '',
-        url: 'https://www.coursera.org/account/accomplishments/verify/LBQYO3TSLM0A',
-      },
-    ],
+    items: [{ title: 'Python for Data Science, AI & Development', badge: '', url: '' }],
   },
 ]
