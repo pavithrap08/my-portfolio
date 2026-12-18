@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { projects } from '../data/projects'
 
 const gradients = [
-  'linear-gradient(135deg, #6366f1, #ec4899)',
-  'linear-gradient(135deg, #06b6d4, #3b82f6)',
-  'linear-gradient(135deg, #f59e0b, #ef4444)',
-  'linear-gradient(135deg, #10b981, #06b6d4)',
-  'linear-gradient(135deg, #8b5cf6, #06b6d4)',
-  'linear-gradient(135deg, #ec4899, #f59e0b)',
+  'linear-gradient(135deg, #2563eb, #9333ea)',
+  'linear-gradient(135deg, #1d4ed8, #6366f1)',
+  'linear-gradient(135deg, #3b82f6, #a855f7)',
+  'linear-gradient(135deg, #4f46e5, #7c3aed)',
+  'linear-gradient(135deg, #0284c7, #7e22ce)',
+  'linear-gradient(135deg, #6366f1, #c084fc)',
 ]
 
 export default function Projects() {
