@@ -11,25 +11,29 @@ export const profile = {
   supportingTagline: 'Curious by nature. Engineer by choice. Problem solver by passion.',
   location: 'Chennai, Tamil Nadu, India',
   email: 'mailp2pavi@gmail.com',
-  // Add your PDF to public/resume.pdf and set this to 'resume.pdf' for direct 1-click download.
-  resume: '',
-  // Add your photo to public/ (e.g. public/profile.jpg) and set this to 'profile.jpg'.
-  photo: '',
+  // Served from public/resume.pdf
+  resume: 'resume.pdf',
+  // Served from public/profile.jpg (extracted from resume.pdf)
+  photo: 'profile.jpg',
   socials: {
     github: { name: 'GitHub', url: 'https://github.com/pavithrap08', handle: '@pavithrap08' },
     linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pavithrap08', handle: 'pavithrap08' },
-    leetcode: { name: 'LeetCode', url: 'https://leetcode.com/u/Pavi08/', handle: 'Pavi08' },
+    leetcode: { name: 'LeetCode', url: 'https://leetcode.com/u/Pavi_08/', handle: 'Pavi_08' },
     gfg: {
       name: 'GeeksforGeeks',
-      url: 'https://www.geeksforgeeks.org/user/user7j9zdnv75ha/',
-      handle: 'user7j9zdnv75ha',
+      url: 'https://www.geeksforgeeks.org/user/user_7j9zdnv75ha/',
+      handle: 'user_7j9zdnv75ha',
     },
     hackerrank: {
       name: 'HackerRank',
       url: 'https://www.hackerrank.com/profile/h22104110',
       handle: 'h22104110',
     },
-    skillrack: { name: 'SkillRack', url: '', handle: 'pavithrap08' },
+    skillrack: {
+      name: 'SkillRack',
+      url: 'https://www.skillrack.com/faces/resume.xhtml?id=405875&key=0c2d408ae33e249a293421a49e3a26fdb0691b04',
+      handle: 'pavithrap08',
+    },
   },
   aboutSections: [
     {
@@ -273,12 +277,22 @@ export const certifications = [
   {
     provider: 'Coursera',
     items: [
-      { title: 'Google Technical Support Fundamentals', badge: '', url: '' },
+      {
+        title: 'Google Technical Support Fundamentals',
+        badge: '',
+        url: 'https://www.coursera.org/account/accomplishments/verify/OR5QGW1J4JR0',
+      },
       { title: 'Introduction to Automotive Embedded Systems', badge: '', url: '' },
     ],
   },
   {
     provider: 'IBM',
-    items: [{ title: 'Python for Data Science, AI & Development', badge: '', url: '' }],
+    items: [
+      {
+        title: 'Python for Data Science, AI & Development',
+        badge: '',
+        url: 'https://www.coursera.org/account/accomplishments/verify/LBQYO3TSLM0A',
+      },
+    ],
   },
 ]

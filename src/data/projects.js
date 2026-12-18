@@ -30,8 +30,8 @@ export const projects = [
       'Generative AI',
     ],
     image: '',
-    live: '',
-    github: '',
+    live: 'https://beyond-limits.vercel.app/',
+    github: 'https://github.com/22104110Pavi/Beyond_Limits',
   },
   {
     id: 'safety-management',

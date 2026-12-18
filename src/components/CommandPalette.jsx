@@ -5,6 +5,7 @@ import {
   ArrowUpRightIcon,
   CloseIcon,
   CodeIcon,
+  DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
@@ -48,6 +49,22 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }) {
           window.dispatchEvent(new CustomEvent('open-project', { detail: p.id }))
         },
       })),
+      ...(profile.resume
+        ? [
+            {
+              group: 'Actions',
+              label: 'Download Resume (PDF)',
+              hint: 'PDF',
+              icon: <DownloadIcon size={16} />,
+              action: () => {
+                const link = document.createElement('a')
+                link.href = import.meta.env.BASE_URL + profile.resume
+                link.download = 'Pavithra_P_Resume.pdf'
+                link.click()
+              },
+            },
+          ]
+        : []),
       {
         group: 'Actions',
         label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
@@ -86,7 +103,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }) {
       },
       {
         group: 'Profiles',
-        label: 'Open LeetCode (Pavi08)',
+        label: 'Open LeetCode (Pavi_08)',
         hint: 'External',
         icon: <CodeIcon size={16} />,
         action: () => window.open(profile.socials.leetcode.url, '_blank', 'noreferrer'),
