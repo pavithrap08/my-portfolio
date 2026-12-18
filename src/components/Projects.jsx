@@ -48,9 +48,9 @@ function ProjectStage({ type }) {
           />
           <defs>
             <linearGradient id="pulseGrad" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#93c5fd" />
+              <stop stopColor="#38bdf8" />
               <stop offset="0.5" stopColor="#ffffff" />
-              <stop offset="1" stopColor="#d8b4fe" />
+              <stop offset="1" stopColor="#bae6fd" />
             </linearGradient>
           </defs>
         </svg>

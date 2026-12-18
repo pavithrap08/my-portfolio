@@ -1,53 +1,55 @@
-/* ========== Design tokens (Blue & Purple Flagship Palette) ========== */
+/* ========== Design tokens (Sky Blue Flagship Palette) ========== */
 :root,
 [data-theme='dark'] {
-  --bg: #050814;
-  --bg-alt: #090e21;
-  --surface: rgba(15, 21, 44, 0.78);
-  --surface-solid: #0f152c;
-  --surface-elevated: rgba(23, 31, 64, 0.86);
-  --border: rgba(99, 120, 198, 0.22);
-  --border-strong: rgba(129, 140, 248, 0.42);
-  --text: #eef2ff;
-  --muted: #9ea9ce;
-  --accent: #3b82f6;
-  --accent-deep: #2563eb;
-  --accent-text: #60a5fa;
-  --accent-2: #a855f7;
-  --accent-2-deep: #7c3aed;
-  --accent-2-text: #c084fc;
-  --gradient: linear-gradient(100deg, #3b82f6 0%, #6366f1 48%, #a855f7 100%);
-  --gradient-soft: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(168, 85, 247, 0.16));
-  --spotlight: rgba(96, 165, 250, 0.16);
-  --spotlight-2: rgba(168, 85, 247, 0.14);
-  --dot-grid: rgba(148, 163, 216, 0.12);
-  --shadow: 0 20px 44px -20px rgba(2, 6, 23, 0.8);
-  --nav-bg: rgba(9, 13, 30, 0.74);
+  --bg: #040a16;
+  --bg-alt: #071226;
+  --surface: rgba(10, 23, 46, 0.78);
+  --surface-solid: #0a1730;
+  --surface-elevated: rgba(14, 32, 64, 0.86);
+  --border: rgba(56, 189, 248, 0.22);
+  --border-strong: rgba(56, 189, 248, 0.45);
+  --text: #f0f9ff;
+  --muted: #9cc2df;
+  --accent: #0ea5e9;
+  --accent-deep: #0284c7;
+  --accent-text: #38bdf8;
+  --accent-2: #38bdf8;
+  --accent-2-deep: #06b6d4;
+  --accent-2-text: #7dd3fc;
+  --gradient: linear-gradient(100deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
+  --gradient-text: linear-gradient(100deg, #38bdf8 0%, #7dd3fc 52%, #22d3ee 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(56, 189, 248, 0.12));
+  --spotlight: rgba(56, 189, 248, 0.18);
+  --spotlight-2: rgba(125, 211, 252, 0.12);
+  --dot-grid: rgba(125, 211, 252, 0.13);
+  --shadow: 0 20px 44px -20px rgba(2, 10, 28, 0.82);
+  --nav-bg: rgba(6, 15, 32, 0.78);
 }
 
 [data-theme='light'] {
-  --bg: #f6f8ff;
-  --bg-alt: #edf1ff;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #f0f9ff;
+  --bg-alt: #e0f2fe;
+  --surface: rgba(255, 255, 255, 0.88);
   --surface-solid: #ffffff;
-  --surface-elevated: #f3f6ff;
-  --border: rgba(79, 98, 168, 0.18);
-  --border-strong: rgba(37, 99, 235, 0.36);
-  --text: #0f152e;
-  --muted: #4a557c;
-  --accent: #2563eb;
-  --accent-deep: #1d4ed8;
-  --accent-text: #1d4ed8;
-  --accent-2: #7c3aed;
-  --accent-2-deep: #6d28d9;
-  --accent-2-text: #6d28d9;
-  --gradient: linear-gradient(100deg, #2563eb 0%, #4f46e5 48%, #7c3aed 100%);
-  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
-  --spotlight: rgba(37, 99, 235, 0.11);
-  --spotlight-2: rgba(124, 58, 237, 0.09);
-  --dot-grid: rgba(37, 99, 235, 0.1);
-  --shadow: 0 18px 40px -20px rgba(37, 99, 235, 0.2);
-  --nav-bg: rgba(255, 255, 255, 0.82);
+  --surface-elevated: #f0f9ff;
+  --border: rgba(2, 132, 199, 0.2);
+  --border-strong: rgba(2, 132, 199, 0.42);
+  --text: #0c1f38;
+  --muted: #3e6082;
+  --accent: #0284c7;
+  --accent-deep: #0369a1;
+  --accent-text: #0369a1;
+  --accent-2: #0ea5e9;
+  --accent-2-deep: #0284c7;
+  --accent-2-text: #0284c7;
+  --gradient: linear-gradient(100deg, #0369a1 0%, #0284c7 52%, #0ea5e9 100%);
+  --gradient-text: linear-gradient(100deg, #0369a1 0%, #0284c7 52%, #0ea5e9 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(56, 189, 248, 0.16));
+  --spotlight: rgba(14, 165, 233, 0.14);
+  --spotlight-2: rgba(56, 189, 248, 0.11);
+  --dot-grid: rgba(2, 132, 199, 0.12);
+  --shadow: 0 18px 40px -20px rgba(2, 132, 199, 0.22);
+  --nav-bg: rgba(255, 255, 255, 0.85);
 }
 
 /* ========== Base ========== */
@@ -121,7 +123,7 @@ input:focus-visible {
 }
 
 .gradient-text {
-  background: var(--gradient);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -316,7 +318,7 @@ input:focus-visible {
 }
 
 .logo-mark {
-  background: var(--gradient);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -655,7 +657,7 @@ input:focus-visible {
 }
 
 .avatar-initials span {
-  background: var(--gradient);
+  background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -755,15 +757,15 @@ input:focus-visible {
 }
 
 .terminal-dots span:nth-child(1) {
-  background: #3b82f6;
+  background: #0284c7;
 }
 
 .terminal-dots span:nth-child(2) {
-  background: #6366f1;
+  background: #0ea5e9;
 }
 
 .terminal-dots span:nth-child(3) {
-  background: #a855f7;
+  background: #7dd3fc;
 }
 
 .terminal-title {
@@ -1279,12 +1281,12 @@ a.profile-chip:hover {
 }
 
 .level-familiar {
-  background: color-mix(in srgb, #6366f1 18%, transparent);
-  color: #818cf8;
+  background: color-mix(in srgb, #06b6d4 18%, transparent);
+  color: #22d3ee;
 }
 
 [data-theme='light'] .level-familiar {
-  color: #4338ca;
+  color: #0e7490;
 }
 
 .level-exploring {
@@ -1353,18 +1355,18 @@ a.profile-chip:hover {
 }
 
 .thumb-accessibility {
-  background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.55), transparent 55%),
-    linear-gradient(135deg, #172554 0%, #312e81 50%, #581c87 100%);
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.55), transparent 55%),
+    linear-gradient(135deg, #082f49 0%, #0369a1 52%, #0284c7 100%);
 }
 
 .thumb-iot-ai {
-  background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.45), transparent 55%),
-    linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #4c1d95 100%);
+  background: radial-gradient(circle at 80% 20%, rgba(125, 211, 252, 0.42), transparent 55%),
+    linear-gradient(135deg, #0c1f38 0%, #075985 52%, #0891b2 100%);
 }
 
 .thumb-fullstack {
-  background: radial-gradient(circle at 30% 80%, rgba(99, 102, 241, 0.5), transparent 55%),
-    linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #6d28d9 100%);
+  background: radial-gradient(circle at 30% 80%, rgba(56, 189, 248, 0.5), transparent 55%),
+    linear-gradient(135deg, #0b2545 0%, #0284c7 55%, #0ea5e9 100%);
 }
 
 .project-featured .project-thumb {
@@ -1439,7 +1441,7 @@ a.profile-chip:hover {
   width: 5px;
   height: var(--h);
   border-radius: 999px;
-  background: linear-gradient(180deg, #93c5fd, #e9d5ff);
+  background: linear-gradient(180deg, #e0f2fe, #38bdf8);
   animation: eqPulse 1.5s ease-in-out var(--delay) infinite alternate;
 }
 
@@ -1505,7 +1507,7 @@ a.profile-chip:hover {
 .arch-link {
   width: 22px;
   height: 2px;
-  background: linear-gradient(90deg, #93c5fd, #d8b4fe);
+  background: linear-gradient(90deg, #7dd3fc, #bae6fd);
   position: relative;
 }
 
@@ -1516,8 +1518,8 @@ a.profile-chip:hover {
   top: -3px;
   width: 7px;
   height: 7px;
-  border-top: 2px solid #e9d5ff;
-  border-right: 2px solid #e9d5ff;
+  border-top: 2px solid #e0f2fe;
+  border-right: 2px solid #e0f2fe;
   transform: rotate(45deg);
 }
 
@@ -1525,7 +1527,7 @@ a.profile-chip:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: rgba(241, 245, 249, 0.9);
+  color: rgba(240, 249, 255, 0.92);
   font-size: 0.78rem;
   font-weight: 500;
   text-align: center;
@@ -1535,7 +1537,7 @@ a.profile-chip:hover {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #93c5fd;
+  background: #7dd3fc;
   flex-shrink: 0;
 }
 

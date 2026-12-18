@@ -82,8 +82,8 @@ export default function NeuralCanvas() {
           if (dist < 135) {
             const alpha = (1 - dist / 135) * (isLight ? 0.22 : 0.26)
             ctx.strokeStyle = a.purple
-              ? `rgba(168, 85, 247, ${alpha})`
-              : `rgba(59, 130, 246, ${alpha})`
+              ? `rgba(125, 211, 252, ${alpha})`
+              : `rgba(14, 165, 233, ${alpha})`
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
@@ -96,7 +96,9 @@ export default function NeuralCanvas() {
         const dm = Math.hypot(mouse.x - a.x, mouse.y - a.y)
         if (dm < 175) {
           const alpha = (1 - dm / 175) * (isLight ? 0.45 : 0.55)
-          ctx.strokeStyle = `rgba(124, 58, 237, ${alpha})`
+          ctx.strokeStyle = isLight
+            ? `rgba(2, 132, 199, ${alpha})`
+            : `rgba(56, 189, 248, ${alpha})`
           ctx.lineWidth = 1.25
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
@@ -110,11 +112,11 @@ export default function NeuralCanvas() {
         const n = nodes[i]
         ctx.fillStyle = n.purple
           ? isLight
-            ? 'rgba(124, 58, 237, 0.65)'
-            : 'rgba(168, 85, 247, 0.8)'
+            ? 'rgba(14, 165, 233, 0.7)'
+            : 'rgba(125, 211, 252, 0.85)'
           : isLight
-            ? 'rgba(37, 99, 235, 0.65)'
-            : 'rgba(59, 130, 246, 0.85)'
+            ? 'rgba(2, 132, 199, 0.7)'
+            : 'rgba(56, 189, 248, 0.88)'
         ctx.beginPath()
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2)
         ctx.fill()
