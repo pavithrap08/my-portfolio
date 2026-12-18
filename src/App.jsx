@@ -2,13 +2,15 @@ import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import Achievements from './components/Achievements'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
+import Education from './components/Education'
+import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 
 export default function App() {
-  // Scroll-reveal animation
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -18,7 +20,7 @@ export default function App() {
             observer.unobserve(e.target)
           }
         }),
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     )
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
@@ -30,9 +32,12 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Achievements />
         <Skills />
         <Projects />
         <Experience />
+        <Education />
+        <Certifications />
         <Contact />
       </main>
     </>

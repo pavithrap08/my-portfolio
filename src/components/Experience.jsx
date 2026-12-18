@@ -1,20 +1,38 @@
 import { experience } from '../data/profile'
+import { MapPinIcon } from './Icons'
 
 export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <h2 className="section-title reveal"><span>04.</span> Experience &amp; Education</h2>
+        <h2 className="section-title reveal">
+          <span>05.</span> Experience
+        </h2>
         <ol className="timeline">
-          {experience.map((e) => (
-            <li key={e.title + e.org} className="timeline-item reveal">
-              <span className="timeline-dot" />
-              <div className="card">
-                <span className="timeline-period">{e.period}</span>
-                <h3>{e.title}</h3>
-                <p className="timeline-org">{e.org}</p>
-                <p>{e.description}</p>
-              </div>
+          {experience.map((item) => (
+            <li key={item.company + item.role} className="timeline-item reveal">
+              <span className="timeline-dot" aria-hidden="true" />
+              <article className="card timeline-card">
+                <div className="timeline-meta">
+                  <span className="timeline-period">{item.period}</span>
+                  {item.location && (
+                    <span className="timeline-location">
+                      <MapPinIcon size={13} />
+                      <span>{item.location}</span>
+                    </span>
+                  )}
+                </div>
+                <h3>{item.role}</h3>
+                <p className="timeline-org">{item.company}</p>
+                <p className="timeline-desc">{item.description}</p>
+                {item.highlights.length > 0 && (
+                  <ul className="bullet-list timeline-bullets">
+                    {item.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
             </li>
           ))}
         </ol>

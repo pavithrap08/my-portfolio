@@ -1,11 +1,22 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
 
-const links = ['About', 'Skills', 'Projects', 'Experience', 'Contact']
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Achievements', href: '#achievements' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#education' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
+]
 
 export default function Navbar() {
   const [theme, setTheme] = useState(
-    () => localStorage.getItem('theme') ||
+    () =>
+      localStorage.getItem('theme') ||
       (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
   )
   const [open, setOpen] = useState(false)
@@ -18,31 +29,52 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
     window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [])
 
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <nav className="container nav-inner">
-        <a href="#top" className="logo">{profile.initials}<span>.</span></a>
-        <ul className={`nav-links ${open ? 'open' : ''}`}>
+      <nav className="container nav-inner" aria-label="Primary navigation">
+        <a href="#top" className="logo" onClick={() => setOpen(false)}>
+          {profile.initials}
+          <span>.</span>
+        </a>
+        <ul id="primary-nav" className={`nav-links ${open ? 'open' : ''}`}>
           {links.map((l) => (
-            <li key={l}>
-              <a href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a>
+            <li key={l.href}>
+              <a href={l.href} onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
             </li>
           ))}
         </ul>
         <div className="nav-actions">
           <button
+            type="button"
             className="icon-btn"
-            aria-label="Toggle theme"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
-            {theme === 'dark' ? '☀' : '☾'}
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button className="icon-btn menu-btn" aria-label="Menu" onClick={() => setOpen(!open)}>
-            {open ? '✕' : '☰'}
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={open}
+            aria-controls="primary-nav"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </nav>
