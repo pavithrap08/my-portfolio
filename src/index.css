@@ -578,8 +578,9 @@ input:focus-visible {
 
 .hero-social-icons {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .social-pill {
@@ -1189,6 +1190,16 @@ a.profile-chip:hover {
 
 .profile-chip.static strong {
   color: var(--text);
+}
+
+.chip-badge {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--gradient-soft);
+  color: var(--accent-text);
 }
 
 /* ========== Filters & Skills ========== */

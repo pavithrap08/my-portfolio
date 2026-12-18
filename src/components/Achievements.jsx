@@ -68,10 +68,10 @@ function StatCard({ stat, index }) {
 
 export default function Achievements() {
   const codingProfiles = [
-    profile.socials.leetcode,
-    profile.socials.gfg,
-    profile.socials.hackerrank,
-    profile.socials.skillrack,
+    { ...profile.socials.skillrack, badge: 'Rank #50' },
+    { ...profile.socials.leetcode, badge: 'Pavi_08' },
+    { ...profile.socials.gfg, badge: 'GFG' },
+    { ...profile.socials.hackerrank, badge: 'h22104110' },
   ]
 
   return (
@@ -115,26 +115,19 @@ export default function Achievements() {
             <span>Coding &amp; Problem-Solving Profiles</span>
           </div>
           <div className="coding-profiles-list">
-            {codingProfiles.map((item) =>
-              item.url ? (
-                <a
-                  key={item.name}
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="profile-chip"
-                >
-                  <span>{item.name}</span>
-                  <ArrowUpRightIcon size={14} />
-                </a>
-              ) : (
-                <span key={item.name} className="profile-chip static">
-                  <span>
-                    {item.name}: <strong>{item.handle}</strong>
-                  </span>
-                </span>
-              )
-            )}
+            {codingProfiles.map((item) => (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="profile-chip"
+              >
+                <span>{item.name}</span>
+                {item.badge && <em className="chip-badge">{item.badge}</em>}
+                <ArrowUpRightIcon size={14} />
+              </a>
+            ))}
           </div>
         </SpotlightCard>
       </div>

@@ -108,6 +108,27 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }) {
         icon: <CodeIcon size={16} />,
         action: () => window.open(profile.socials.leetcode.url, '_blank', 'noreferrer'),
       },
+      {
+        group: 'Profiles',
+        label: 'Open SkillRack (Rank #50)',
+        hint: 'External',
+        icon: <CodeIcon size={16} />,
+        action: () => window.open(profile.socials.skillrack.url, '_blank', 'noreferrer'),
+      },
+      {
+        group: 'Profiles',
+        label: 'Open GeeksforGeeks',
+        hint: 'External',
+        icon: <CodeIcon size={16} />,
+        action: () => window.open(profile.socials.gfg.url, '_blank', 'noreferrer'),
+      },
+      {
+        group: 'Profiles',
+        label: 'Open HackerRank (h22104110)',
+        hint: 'External',
+        icon: <CodeIcon size={16} />,
+        action: () => window.open(profile.socials.hackerrank.url, '_blank', 'noreferrer'),
+      },
     ],
     [copied, onToggleTheme, theme]
   )

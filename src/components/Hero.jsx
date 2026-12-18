@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MapPinIcon } from './Icons'
+import { CodeIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MapPinIcon } from './Icons'
 import InteractiveTerminal from './InteractiveTerminal'
 import NeuralCanvas from './NeuralCanvas'
 import SpotlightCard from './SpotlightCard'
@@ -104,7 +104,7 @@ export default function Hero() {
                   className="social-pill"
                   aria-label="GitHub profile"
                 >
-                  <GitHubIcon size={18} />
+                  <GitHubIcon size={17} />
                   <span>GitHub</span>
                 </a>
                 <a
@@ -114,8 +114,48 @@ export default function Hero() {
                   className="social-pill"
                   aria-label="LinkedIn profile"
                 >
-                  <LinkedInIcon size={18} />
+                  <LinkedInIcon size={17} />
                   <span>LinkedIn</span>
+                </a>
+                <a
+                  href={profile.socials.leetcode.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                  aria-label="LeetCode profile"
+                >
+                  <CodeIcon size={16} />
+                  <span>LeetCode</span>
+                </a>
+                <a
+                  href={profile.socials.skillrack.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                  aria-label="SkillRack profile"
+                >
+                  <CodeIcon size={16} />
+                  <span>SkillRack</span>
+                </a>
+                <a
+                  href={profile.socials.gfg.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                  aria-label="GeeksforGeeks profile"
+                >
+                  <CodeIcon size={16} />
+                  <span>GeeksforGeeks</span>
+                </a>
+                <a
+                  href={profile.socials.hackerrank.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                  aria-label="HackerRank profile"
+                >
+                  <CodeIcon size={16} />
+                  <span>HackerRank</span>
                 </a>
               </div>
               <p className="hero-motto">{profile.tagline}</p>

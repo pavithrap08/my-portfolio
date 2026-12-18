@@ -88,6 +88,33 @@ export default function Contact({ onOpenPalette }) {
                 <CodeIcon size={17} />
                 <span>LeetCode</span>
               </a>
+              <a
+                href={profile.socials.skillrack.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+              >
+                <CodeIcon size={17} />
+                <span>SkillRack</span>
+              </a>
+              <a
+                href={profile.socials.gfg.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+              >
+                <CodeIcon size={17} />
+                <span>GeeksforGeeks</span>
+              </a>
+              <a
+                href={profile.socials.hackerrank.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost"
+              >
+                <CodeIcon size={17} />
+                <span>HackerRank</span>
+              </a>
             </div>
 
             <p className="contact-location">
