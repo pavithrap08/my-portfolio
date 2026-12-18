@@ -13,8 +13,8 @@ export const profile = {
   email: 'mailp2pavi@gmail.com',
   // Served from public/resume.pdf
   resume: 'resume.pdf',
-  // Served from public/profile.jpg (extracted from resume.pdf)
-  photo: 'profile.jpg',
+  // Leave empty to show the PP initials monogram
+  photo: '',
   socials: {
     github: { name: 'GitHub', url: 'https://github.com/pavithrap08', handle: '@pavithrap08' },
     linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pavithrap08', handle: 'pavithrap08' },
