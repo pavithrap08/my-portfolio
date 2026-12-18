@@ -1,0 +1,58 @@
+// ✏️ Add your works here. `image` is optional — put files in public/projects/
+// and reference them like 'projects/my-app.png'. Without an image a gradient is shown.
+export const projects = [
+  {
+    title: 'E-Commerce Store',
+    description: 'A full-stack online store with cart, payments and an admin dashboard.',
+    category: 'Web App',
+    tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    image: '',
+    live: 'https://example.com',
+    github: 'https://github.com/your-username/project',
+  },
+  {
+    title: 'Task Manager',
+    description: 'A drag-and-drop kanban board with real-time sync and dark mode.',
+    category: 'Web App',
+    tags: ['React', 'Firebase', 'CSS'],
+    image: '',
+    live: 'https://example.com',
+    github: 'https://github.com/your-username/project',
+  },
+  {
+    title: 'Weather Dashboard',
+    description: 'Live weather forecasts with charts and location search using a public API.',
+    category: 'Frontend',
+    tags: ['JavaScript', 'API', 'Chart.js'],
+    image: '',
+    live: 'https://example.com',
+    github: 'https://github.com/your-username/project',
+  },
+  {
+    title: 'Mobile App UI Kit',
+    description: 'A set of 40+ screens designed for a fitness tracking mobile app.',
+    category: 'Design',
+    tags: ['Figma', 'UI/UX', 'Prototyping'],
+    image: '',
+    live: 'https://example.com',
+    github: '',
+  },
+  {
+    title: 'REST API Boilerplate',
+    description: 'Production-ready API starter with auth, validation, tests and Docker.',
+    category: 'Backend',
+    tags: ['Node.js', 'Express', 'PostgreSQL', 'Docker'],
+    image: '',
+    live: '',
+    github: 'https://github.com/your-username/project',
+  },
+  {
+    title: 'Chat Application',
+    description: 'Real-time messaging app with rooms, typing indicators and emoji support.',
+    category: 'Web App',
+    tags: ['React', 'Socket.io', 'Node.js'],
+    image: '',
+    live: 'https://example.com',
+    github: 'https://github.com/your-username/project',
+  },
+]
