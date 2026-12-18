@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../data/profile'
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
 
 const links = [
@@ -59,7 +58,7 @@ export default function Navbar({ theme, onToggleTheme, onOpenPalette }) {
       <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
       <nav className="nav-dock" aria-label="Primary navigation">
         <a href="#top" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo-mark">{profile.initials}</span>
+          <span className="logo-mark">Pavithra</span>
           <span className="logo-dot">.</span>
         </a>
 
