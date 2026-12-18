@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { achievements, achievementStats, profile } from '../data/profile'
 import { ArrowUpRightIcon, AwardIcon, CodeIcon, TrophyIcon } from './Icons'
+import SpotlightCard from './SpotlightCard'
 
 function formatStat(stat, value) {
   if (stat.staticValue) return stat.staticValue
@@ -11,7 +12,7 @@ function formatStat(stat, value) {
   return `${stat.prefix || ''}${formatted}${stat.suffix || ''}`
 }
 
-function StatCard({ stat }) {
+function StatCard({ stat, index }) {
   const ref = useRef(null)
   const [display, setDisplay] = useState(() =>
     stat.staticValue ? stat.staticValue : formatStat(stat, stat.target)
@@ -54,11 +55,14 @@ function StatCard({ stat }) {
   }, [stat])
 
   return (
-    <article ref={ref} className="card stat-card reveal">
-      <strong className="stat-value gradient-text">{display}</strong>
-      <span className="stat-label">{stat.label}</span>
-      {stat.detail && <span className="stat-detail">{stat.detail}</span>}
-    </article>
+    <div ref={ref} className="reveal">
+      <SpotlightCard as="article" className="stat-card">
+        <span className="stat-index">0{index + 1}</span>
+        <strong className="stat-value gradient-text">{display}</strong>
+        <span className="stat-label">{stat.label}</span>
+        {stat.detail && <span className="stat-detail">{stat.detail}</span>}
+      </SpotlightCard>
+    </div>
   )
 }
 
@@ -73,19 +77,20 @@ export default function Achievements() {
   return (
     <section id="achievements" className="section">
       <div className="container">
+        <div className="section-kicker reveal">Verified Milestones</div>
         <h2 className="section-title reveal">
           <span>02.</span> Achievements &amp; Highlights
         </h2>
 
         <div className="stats-grid">
-          {achievementStats.map((stat) => (
-            <StatCard key={stat.label} stat={stat} />
+          {achievementStats.map((stat, idx) => (
+            <StatCard key={stat.label} stat={stat} index={idx} />
           ))}
         </div>
 
         <div className="achievements-grid">
           {achievements.map((group, idx) => (
-            <article key={group.group} className="card achievement-group reveal">
+            <SpotlightCard as="article" key={group.group} className="achievement-group reveal">
               <div className="achievement-group-head">
                 <span className="achievement-icon">
                   {idx === 0 ? <AwardIcon size={18} /> : <TrophyIcon size={18} />}
@@ -100,11 +105,11 @@ export default function Achievements() {
                   </li>
                 ))}
               </ul>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
 
-        <div className="card coding-profiles reveal">
+        <SpotlightCard className="coding-profiles reveal">
           <div className="coding-profiles-head">
             <CodeIcon size={18} />
             <span>Coding &amp; Problem-Solving Profiles</span>
@@ -131,7 +136,7 @@ export default function Achievements() {
               )
             )}
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </section>
   )

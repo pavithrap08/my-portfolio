@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { skills } from '../data/profile'
+import SpotlightCard from './SpotlightCard'
 
 const levelClass = {
   'Working Knowledge': 'level-working',
@@ -6,24 +8,40 @@ const levelClass = {
   Exploring: 'level-exploring',
 }
 
+const LEVELS = ['All', 'Working Knowledge', 'Familiar with', 'Exploring']
+
 export default function Skills() {
+  const [selectedLevel, setSelectedLevel] = useState('All')
+  const visibleGroups =
+    selectedLevel === 'All' ? skills : skills.filter((g) => g.level === selectedLevel)
+
   return (
     <section id="skills" className="section">
       <div className="container">
+        <div className="section-kicker reveal">Stack &amp; Craft</div>
         <div className="section-header-row reveal">
           <h2 className="section-title">
             <span>03.</span> Technical Skills
           </h2>
-          <div className="skill-legend" aria-label="Proficiency level guide">
-            <span className="level-badge level-working">Working Knowledge</span>
-            <span className="level-badge level-familiar">Familiar with</span>
-            <span className="level-badge level-exploring">Exploring</span>
+          <div className="filters compact" role="tablist" aria-label="Filter skills by familiarity">
+            {LEVELS.map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                role="tab"
+                aria-selected={selectedLevel === lvl}
+                className={`filter-btn ${selectedLevel === lvl ? 'active' : ''}`}
+                onClick={() => setSelectedLevel(lvl)}
+              >
+                {lvl}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="skills-grid">
-          {skills.map((group) => (
-            <article key={group.group} className="card skill-group reveal">
+          {visibleGroups.map((group) => (
+            <SpotlightCard as="article" key={group.group} className="skill-group">
               <div className="skill-group-head">
                 <h3>{group.group}</h3>
                 <span className={`level-badge ${levelClass[group.level] || ''}`}>
@@ -38,7 +56,7 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

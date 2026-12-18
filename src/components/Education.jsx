@@ -1,10 +1,12 @@
 import { education } from '../data/profile'
 import { GraduationCapIcon } from './Icons'
+import SpotlightCard from './SpotlightCard'
 
 export default function Education() {
   return (
     <section id="education" className="section">
       <div className="container">
+        <div className="section-kicker reveal">Academic Foundation</div>
         <h2 className="section-title reveal">
           <span>06.</span> Education
         </h2>
@@ -12,7 +14,7 @@ export default function Education() {
           {education.map((item) => (
             <li key={item.institution} className="timeline-item reveal">
               <span className="timeline-dot" aria-hidden="true" />
-              <article className="card timeline-card">
+              <SpotlightCard as="article" className="timeline-card">
                 <div className="timeline-meta">
                   <span className="timeline-period">{item.period}</span>
                   <span className="timeline-location">
@@ -29,7 +31,7 @@ export default function Education() {
                     </span>
                   ))}
                 </div>
-              </article>
+              </SpotlightCard>
             </li>
           ))}
         </ol>

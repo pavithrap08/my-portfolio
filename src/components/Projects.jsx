@@ -1,12 +1,83 @@
 import { useEffect, useState } from 'react'
 import { projects } from '../data/projects'
-import { ArrowUpRightIcon, CloseIcon, GitHubIcon, ProjectVisual } from './Icons'
+import { ArrowUpRightIcon, CloseIcon, GitHubIcon } from './Icons'
+import SpotlightCard from './SpotlightCard'
 
-const gradients = [
-  'linear-gradient(135deg, #2563eb, #7c3aed)',
-  'linear-gradient(135deg, #1d4ed8, #9333ea)',
-  'linear-gradient(135deg, #3b82f6, #6d28d9)',
-]
+function ProjectStage({ type }) {
+  if (type === 'accessibility') {
+    return (
+      <div className="stage stage-voice" aria-hidden="true">
+        <div className="stage-chip-row">
+          <span className="stage-chip">Web Speech API</span>
+          <span className="stage-chip">Adaptive ML</span>
+          <span className="stage-chip">LLM Tutoring</span>
+        </div>
+        <div className="voice-bars">
+          {[32, 64, 46, 86, 54, 96, 70, 42, 82, 58, 90, 44, 66, 36].map((h, i) => (
+            <span
+              key={i}
+              className="voice-bar"
+              style={{ '--h': `${h}%`, '--delay': `${i * 0.11}s` }}
+            />
+          ))}
+        </div>
+        <div className="stage-caption">
+          <span className="stage-dot" />
+          <span>Voice-navigated inclusive learning experience</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'iot-ai') {
+    return (
+      <div className="stage stage-iot" aria-hidden="true">
+        <div className="stage-chip-row">
+          <span className="stage-chip">ESP32</span>
+          <span className="stage-chip">MAX30102</span>
+          <span className="stage-chip">MPU6050</span>
+        </div>
+        <svg className="telemetry-svg" viewBox="0 0 280 72" fill="none">
+          <path
+            className="telemetry-path"
+            d="M4 44 H54 L66 18 L78 58 L92 32 L106 44 H164 L176 14 L190 60 L204 34 L216 44 H276"
+            stroke="url(#pulseGrad)"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <defs>
+            <linearGradient id="pulseGrad" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#93c5fd" />
+              <stop offset="0.5" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#d8b4fe" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div className="stage-caption">
+          <span className="stage-dot" />
+          <span>Random Forest &amp; Isolation Forest hazard monitoring</span>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="stage stage-arch" aria-hidden="true">
+      <div className="arch-flow">
+        <span className="arch-node">Angular UI</span>
+        <span className="arch-link" />
+        <span className="arch-node">Spring Boot</span>
+        <span className="arch-link" />
+        <span className="arch-node">JPA · SQL</span>
+      </div>
+      <div className="stage-caption">
+        <span className="stage-dot" />
+        <span>Crop Planning &amp; Season Management REST APIs</span>
+      </div>
+    </div>
+  )
+}
 
 export default function Projects() {
   const categories = ['All', ...new Set(projects.map((p) => p.filterGroup))]
@@ -14,6 +85,15 @@ export default function Projects() {
   const [selected, setSelected] = useState(null)
   const list = active === 'All' ? projects : projects.filter((p) => p.filterGroup === active)
   const base = import.meta.env.BASE_URL
+
+  useEffect(() => {
+    const onOpenProject = (e) => {
+      const found = projects.find((p) => p.id === e.detail)
+      if (found) setSelected(found)
+    }
+    window.addEventListener('open-project', onOpenProject)
+    return () => window.removeEventListener('open-project', onOpenProject)
+  }, [])
 
   useEffect(() => {
     if (!selected) return undefined
@@ -32,101 +112,95 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <h2 className="section-title reveal">
-          <span>04.</span> Projects
-        </h2>
-
-        <div className="filters reveal" role="tablist" aria-label="Filter projects by category">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="tab"
-              aria-selected={active === c}
-              className={`filter-btn ${active === c ? 'active' : ''}`}
-              onClick={() => setActive(c)}
-            >
-              {c}
-            </button>
-          ))}
+        <div className="section-kicker reveal">Selected Works</div>
+        <div className="section-header-row reveal">
+          <h2 className="section-title">
+            <span>04.</span> Projects
+          </h2>
+          <div className="filters compact" role="tablist" aria-label="Filter projects by category">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={active === c}
+                className={`filter-btn ${active === c ? 'active' : ''}`}
+                onClick={() => setActive(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="projects-grid">
-          {list.map((p) => {
-            const idx = projects.indexOf(p)
-            return (
-              <article
-                key={p.id}
-                className={`card project-card ${p.featured ? 'project-featured' : ''}`}
-              >
-                <div
-                  className="project-thumb"
-                  style={{ background: gradients[idx % gradients.length] }}
-                >
-                  {p.image ? (
-                    <img src={base + p.image} alt={p.title} loading="lazy" />
-                  ) : (
-                    <>
-                      <ProjectVisual type={p.visual} />
-                      <span className="project-thumb-label">{p.filterGroup}</span>
-                    </>
-                  )}
-                  {p.featured && <span className="featured-pill">Featured Project</span>}
+          {list.map((p) => (
+            <SpotlightCard
+              as="article"
+              key={p.id}
+              className={`project-card ${p.featured ? 'project-featured' : ''}`}
+            >
+              <div className={`project-thumb thumb-${p.visual}`}>
+                {p.image ? (
+                  <img src={base + p.image} alt={p.title} loading="lazy" />
+                ) : (
+                  <ProjectStage type={p.visual} />
+                )}
+                {p.featured && <span className="featured-pill">★ Featured Project</span>}
+              </div>
+
+              <div className="project-body">
+                <span className="project-cat">{p.category}</span>
+                <h3>{p.title}</h3>
+                <p className="project-desc">{p.shortDescription}</p>
+
+                <div className="project-problem">
+                  <strong>Problem:</strong> {p.problem}
                 </div>
 
-                <div className="project-body">
-                  <span className="project-cat">{p.category}</span>
-                  <h3>{p.title}</h3>
-                  <p className="project-desc">{p.shortDescription}</p>
+                <ul className="tags small">
+                  {p.tags.map((t) => (
+                    <li key={t} className="tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
 
-                  <div className="project-problem">
-                    <strong>Problem:</strong> {p.problem}
-                  </div>
-
-                  <ul className="tags small">
-                    {p.tags.map((t) => (
-                      <li key={t} className="tag">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="project-actions">
-                    <button
-                      type="button"
-                      className="btn-link"
-                      onClick={() => setSelected(p)}
+                <div className="project-actions">
+                  <button
+                    type="button"
+                    className="btn-pill-action"
+                    onClick={() => setSelected(p)}
+                  >
+                    <span>View Details</span>
+                    <ArrowUpRightIcon size={15} />
+                  </button>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-link subtle"
                     >
-                      <span>View Details</span>
+                      <GitHubIcon size={15} />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                  {p.live && (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-link subtle"
+                    >
+                      <span>Live Demo</span>
                       <ArrowUpRightIcon size={15} />
-                    </button>
-                    {p.github && (
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-link subtle"
-                      >
-                        <GitHubIcon size={15} />
-                        <span>GitHub</span>
-                      </a>
-                    )}
-                    {p.live && (
-                      <a
-                        href={p.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-link subtle"
-                      >
-                        <span>Live Demo</span>
-                        <ArrowUpRightIcon size={15} />
-                      </a>
-                    )}
-                  </div>
+                    </a>
+                  )}
                 </div>
-              </article>
-            )
-          })}
+              </div>
+            </SpotlightCard>
+          ))}
         </div>
       </div>
 

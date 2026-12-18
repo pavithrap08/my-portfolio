@@ -1,16 +1,41 @@
+import { useState } from 'react'
 import { certifications } from '../data/profile'
 import { ArrowUpRightIcon, AwardIcon } from './Icons'
+import SpotlightCard from './SpotlightCard'
 
 export default function Certifications() {
+  const providers = ['All', ...certifications.map((c) => c.provider)]
+  const [active, setActive] = useState('All')
+  const visible =
+    active === 'All' ? certifications : certifications.filter((c) => c.provider === active)
+
   return (
     <section id="certifications" className="section">
       <div className="container">
-        <h2 className="section-title reveal">
-          <span>07.</span> Certifications
-        </h2>
+        <div className="section-kicker reveal">Continuous Learning</div>
+        <div className="section-header-row reveal">
+          <h2 className="section-title">
+            <span>07.</span> Certifications
+          </h2>
+          <div className="filters compact" role="tablist" aria-label="Filter certifications by provider">
+            {providers.map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="tab"
+                aria-selected={active === p}
+                className={`filter-btn ${active === p ? 'active' : ''}`}
+                onClick={() => setActive(p)}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="certs-grid">
-          {certifications.map((group) => (
-            <article key={group.provider} className="card cert-group reveal">
+          {visible.map((group) => (
+            <SpotlightCard as="article" key={group.provider} className="cert-group">
               <div className="cert-group-head">
                 <span className="achievement-icon">
                   <AwardIcon size={17} />
@@ -40,7 +65,7 @@ export default function Certifications() {
                   </li>
                 ))}
               </ul>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

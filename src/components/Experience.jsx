@@ -1,10 +1,12 @@
 import { experience } from '../data/profile'
 import { MapPinIcon } from './Icons'
+import SpotlightCard from './SpotlightCard'
 
 export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
+        <div className="section-kicker reveal">Industry &amp; Internships</div>
         <h2 className="section-title reveal">
           <span>05.</span> Experience
         </h2>
@@ -12,7 +14,7 @@ export default function Experience() {
           {experience.map((item) => (
             <li key={item.company + item.role} className="timeline-item reveal">
               <span className="timeline-dot" aria-hidden="true" />
-              <article className="card timeline-card">
+              <SpotlightCard as="article" className="timeline-card">
                 <div className="timeline-meta">
                   <span className="timeline-period">{item.period}</span>
                   {item.location && (
@@ -44,7 +46,7 @@ export default function Experience() {
                     ))}
                   </ul>
                 )}
-              </article>
+              </SpotlightCard>
             </li>
           ))}
         </ol>
