@@ -117,13 +117,14 @@ export const achievements = [
   {
     id: 'shecodes-winner',
     title: 'Winner – SheCodes (2× Champion)',
-    org: 'Iam Neo Coding Competition',
+    org: 'iamneo · Neo Colab Meta Coding Contest',
     year: 'Mar 2024 & Mar 2025',
     category: 'Competition Win',
     highlight: '1st Place × 2',
     summary:
-      'Consecutive winner of the SheCodes coding competition in March 2024 and March 2025.',
-    image: '',
+      'Consecutive 1st-place winner of the SheCodes coding competition in March 2024 and March 2025.',
+    image: 'awards/shecodes-winner.jpg',
+    fit: 'contain',
   },
   {
     id: 'beyond-limits-paper',
