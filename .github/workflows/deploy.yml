@@ -28,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build
-        run: npm run build
+        run: npm run build && cp dist/index.html dist/404.html
         env:
           # Use '/' instead if your repo is named <username>.github.io
           BASE_PATH: /${{ github.event.repository.name }}/

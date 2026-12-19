@@ -13,7 +13,13 @@ import {
   SunIcon,
 } from './Icons'
 
-export default function CommandPalette({ onClose, theme, onToggleTheme }) {
+export default function CommandPalette({
+  onClose,
+  theme,
+  onToggleTheme,
+  onNavigateSection,
+  onOpenCertificates,
+}) {
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
   const inputRef = useRef(null)
@@ -32,21 +38,24 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }) {
 
   const items = useMemo(
     () => [
-      { group: 'Navigate', label: 'About Me', hint: '01', action: () => (window.location.hash = '#about') },
-      { group: 'Navigate', label: 'Achievements & Stats', hint: '02', action: () => (window.location.hash = '#achievements') },
-      { group: 'Navigate', label: 'Technical Skills', hint: '03', action: () => (window.location.hash = '#skills') },
-      { group: 'Navigate', label: 'Projects Showcase', hint: '04', action: () => (window.location.hash = '#projects') },
-      { group: 'Navigate', label: 'Experience Timeline', hint: '05', action: () => (window.location.hash = '#experience') },
-      { group: 'Navigate', label: 'Education', hint: '06', action: () => (window.location.hash = '#education') },
-      { group: 'Navigate', label: 'Certifications', hint: '07', action: () => (window.location.hash = '#certifications') },
-      { group: 'Navigate', label: 'Contact', hint: '08', action: () => (window.location.hash = '#contact') },
+      { group: 'Navigate', label: 'About Me', hint: '01', action: () => onNavigateSection('#about') },
+      { group: 'Navigate', label: 'Achievements & Stats', hint: '02', action: () => onNavigateSection('#achievements') },
+      { group: 'Navigate', label: 'Technical Skills', hint: '03', action: () => onNavigateSection('#skills') },
+      { group: 'Navigate', label: 'Projects Showcase', hint: '04', action: () => onNavigateSection('#projects') },
+      { group: 'Navigate', label: 'Experience Timeline', hint: '05', action: () => onNavigateSection('#experience') },
+      { group: 'Navigate', label: 'Education', hint: '06', action: () => onNavigateSection('#education') },
+      { group: 'Navigate', label: 'Certifications', hint: '07', action: () => onNavigateSection('#certifications') },
+      { group: 'Navigate', label: 'All Certificates Vault (/certificate)', hint: 'Page', action: onOpenCertificates },
+      { group: 'Navigate', label: 'Contact', hint: '08', action: () => onNavigateSection('#contact') },
       ...projects.map((p) => ({
         group: 'Projects',
         label: p.title,
         hint: p.filterGroup,
         action: () => {
-          window.location.hash = '#projects'
-          window.dispatchEvent(new CustomEvent('open-project', { detail: p.id }))
+          onNavigateSection('#projects')
+          setTimeout(() => {
+            window.dispatchEvent(new CustomEvent('open-project', { detail: p.id }))
+          }, 80)
         },
       })),
       ...(profile.resume
@@ -130,7 +139,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }) {
         action: () => window.open(profile.socials.hackerrank.url, '_blank', 'noreferrer'),
       },
     ],
-    [copied, onToggleTheme, theme]
+    [copied, onNavigateSection, onOpenCertificates, onToggleTheme, theme]
   )
 
   const filtered = useMemo(() => {

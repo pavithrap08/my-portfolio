@@ -10,6 +10,19 @@ import Education from './components/Education'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import CommandPalette from './components/CommandPalette'
+import CertificatePage from './components/CertificatePage'
+
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
+
+function isCertificatePath(pathname) {
+  const clean = pathname.replace(/\/+$/, '')
+  return (
+    clean === `${BASE_PATH}/certificate` ||
+    clean === `${BASE_PATH}/certificates` ||
+    clean === '/certificate' ||
+    clean === '/certificates'
+  )
+}
 
 export default function App() {
   const [theme, setTheme] = useState(
@@ -18,9 +31,41 @@ export default function App() {
       (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
   )
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [page, setPage] = useState(() =>
+    isCertificatePath(window.location.pathname) ? 'certificate' : 'home'
+  )
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }, [])
+
+  const openCertificates = useCallback(() => {
+    const target = `${BASE_PATH}/certificate`
+    window.history.pushState({}, '', target)
+    setPage('certificate')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  const navigateHome = useCallback((hash = '') => {
+    const target = `${BASE_PATH || '/'}${hash}`
+    window.history.pushState({}, '', target)
+    setPage('home')
+    if (hash) {
+      setTimeout(() => {
+        const el = document.querySelector(hash)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 40)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPage(isCertificatePath(window.location.pathname) ? 'certificate' : 'home')
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
   useEffect(() => {
@@ -40,6 +85,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    if (page !== 'home') return undefined
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -52,31 +98,45 @@ export default function App() {
     )
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [page])
 
   return (
     <>
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
-      <main>
-        <Hero />
-        <About />
-        <Achievements />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <Certifications />
-        <Contact onOpenPalette={() => setPaletteOpen(true)} />
-      </main>
+      {page === 'certificate' ? (
+        <CertificatePage
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHome('#certifications')}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+      ) : (
+        <>
+          <Navbar
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenPalette={() => setPaletteOpen(true)}
+          />
+          <main>
+            <Hero />
+            <About />
+            <Achievements />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Education />
+            <Certifications onOpenCertificates={openCertificates} />
+            <Contact onOpenPalette={() => setPaletteOpen(true)} />
+          </main>
+        </>
+      )}
+
       {paletteOpen && (
         <CommandPalette
           onClose={() => setPaletteOpen(false)}
           theme={theme}
           onToggleTheme={toggleTheme}
+          onNavigateSection={(hash) => navigateHome(hash)}
+          onOpenCertificates={openCertificates}
         />
       )}
     </>

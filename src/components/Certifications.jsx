@@ -1,13 +1,15 @@
 import { useState } from 'react'
+import { allCertificates } from '../data/certificates'
 import { certifications } from '../data/profile'
-import { AwardIcon } from './Icons'
+import { ArrowUpRightIcon, AwardIcon } from './Icons'
 import SpotlightCard from './SpotlightCard'
 
-export default function Certifications() {
+export default function Certifications({ onOpenCertificates }) {
   const providers = ['All', ...certifications.map((c) => c.provider)]
   const [active, setActive] = useState('All')
   const visible =
     active === 'All' ? certifications : certifications.filter((c) => c.provider === active)
+  const certRoute = `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/certificate`
 
   return (
     <section id="certifications" className="section">
@@ -59,6 +61,24 @@ export default function Certifications() {
               </ul>
             </SpotlightCard>
           ))}
+        </div>
+
+        <div className="cert-cta-bar reveal">
+          <p>
+            Want to browse or open every individual credential? Explore the full archive of{' '}
+            <strong>{allCertificates.length} certificates</strong> with direct links.
+          </p>
+          <a
+            href={certRoute}
+            className="btn btn-primary"
+            onClick={(e) => {
+              e.preventDefault()
+              onOpenCertificates()
+            }}
+          >
+            <span>View All Certificates</span>
+            <ArrowUpRightIcon size={16} />
+          </a>
         </div>
       </div>
     </section>
