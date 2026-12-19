@@ -150,6 +150,18 @@ export const achievements = [
     fit: 'contain',
   },
   {
+    id: 'conferences',
+    title: 'Conference Paper Presentations (ICAVCNS-2025 & More)',
+    org: 'Saranathan College of Engineering & Technical Conferences',
+    year: 'Apr 2025',
+    category: 'Conferences',
+    highlight: 'International Conference',
+    summary:
+      'Participated and presented research papers at technical conferences, including presenting "Beyond Limits: Empowering Specially-Abled Students Through Innovative Education" at ICAVCNS-2025 (International Conference on Advances in VLSI, Communication and Navigation Systems).',
+    image: 'awards/conference-icavcns-2025.jpg',
+    fit: 'contain',
+  },
+  {
     id: 'eureka-iitb',
     title: 'Shortlisted – EUREKA! 2024 Zonalist',
     org: 'E-Cell, IIT Bombay',
