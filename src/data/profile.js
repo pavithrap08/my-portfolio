@@ -13,8 +13,8 @@ export const profile = {
   email: 'mailp2pavi@gmail.com',
   // Served from public/resume.pdf
   resume: 'resume.pdf',
-  // Leave empty to show the PP initials monogram
-  photo: '',
+  // Stylized neon sky-blue line-art character avatar served from public/avatar.jpg
+  photo: 'avatar.jpg',
   socials: {
     github: { name: 'GitHub', url: 'https://github.com/pavithrap08', handle: '@pavithrap08' },
     linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com/in/pavithrap08', handle: 'pavithrap08' },

@@ -164,10 +164,21 @@ export default function Hero() {
 
           <aside className="hero-stack reveal" aria-label="Interactive identity showcase">
             <SpotlightCard tilt className="profile-card holo-card">
-              <div className="profile-id-meta">
-                <span className="id-chip">ECE &apos;26 · CGPA 8.79</span>
-                <p className="profile-card-name">{profile.name}</p>
-                <p className="profile-card-title">{profile.professionalTitle}</p>
+              <div className="profile-top">
+                {profile.photo && (
+                  <div className="avatar-frame">
+                    <img
+                      src={base + profile.photo}
+                      alt={`Illustrated line-art character avatar of ${profile.name}`}
+                      className="avatar-art"
+                    />
+                  </div>
+                )}
+                <div className="profile-id-meta">
+                  <span className="id-chip">ECE &apos;26 · CGPA 8.79</span>
+                  <p className="profile-card-name">{profile.name}</p>
+                  <p className="profile-card-title">{profile.professionalTitle}</p>
+                </div>
               </div>
 
               <p className="profile-card-quote">&ldquo;{profile.supportingTagline}&rdquo;</p>
