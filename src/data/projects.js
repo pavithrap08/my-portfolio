@@ -97,7 +97,7 @@ export const projects = [
     ],
     image: 'projects/agrilink.jpg',
     live: '',
-    github: '',
+    github: 'https://github.com/pavithrap08/Agrilink',
   },
   {
     id: 'regression-suite',
