@@ -92,26 +92,81 @@ export const achievementStats = [
 
 export const achievements = [
   {
-    group: 'Honors & Academic Recognition',
-    items: [
-      { title: 'ISTE Best Student Award – 2025', meta: 'Indian Society for Technical Education' },
-      { title: 'NPTEL Discipline Star – Computer Science', meta: 'NPTEL Recognition' },
-      { title: 'NPTEL Domain Scholar – Programming', meta: 'NPTEL Recognition' },
-      { title: 'NPTEL Motivated Learner', meta: 'Consistent Academic Excellence' },
-    ],
+    id: 'iste-best-student',
+    title: 'ISTE Best Student Award – 2025',
+    org: 'Indian Society for Technical Education',
+    year: '2025',
+    category: 'Academic Honor',
+    highlight: 'Best Student',
+    summary:
+      'Recognized for outstanding overall performance across academics, co-curricular, extracurricular, and ISTE activities.',
+    image: '', // Put photo in public/awards/ and set e.g. 'awards/iste.jpg'
   },
   {
-    group: 'Competitions & Hackathons',
-    items: [
-      { title: 'Winner – SheCodes', meta: 'March 2024 & March 2025' },
-      {
-        title: 'Second Prize – Paper Presentation (Beyond Limits)',
-        meta: 'Sri Sairam Engineering College',
-      },
-      { title: 'Runner-up – Creative Coders', meta: 'SNS College of Engineering' },
-      { title: 'Shortlisted – EUREKA 2024', meta: 'IIT Bombay' },
-      { title: 'Hackathon Participant', meta: 'PEC Hacks 2.0 & Smart India Hackathon' },
-    ],
+    id: 'nptel-honors',
+    title: 'NPTEL Discipline Star, Domain Scholar & Motivated Learner',
+    org: 'NPTEL · Computer Science & Programming',
+    year: '2025',
+    category: 'Academic Honor',
+    highlight: 'Top 1% IoT · 93%',
+    summary:
+      'Honored as NPTEL Discipline Star (Computer Science), Domain Scholar (Programming), and Motivated Learner — including Elite+ Gold Top 1% in Introduction to IoT.',
+    image: '',
+  },
+  {
+    id: 'shecodes-winner',
+    title: 'Winner – SheCodes (2× Champion)',
+    org: 'Iam Neo Coding Competition',
+    year: 'Mar 2024 & Mar 2025',
+    category: 'Competition Win',
+    highlight: '1st Place × 2',
+    summary:
+      'Consecutive winner of the SheCodes coding competition in March 2024 and March 2025.',
+    image: '',
+  },
+  {
+    id: 'beyond-limits-paper',
+    title: 'Second Prize – Paper Presentation (Beyond Limits)',
+    org: 'Sri Sairam Engineering College',
+    year: '2024–2025',
+    category: 'Competition Win',
+    highlight: '2nd Prize',
+    summary:
+      'Awarded Second Prize for presenting Beyond Limits, an AI-powered inclusive education platform for specially-abled learners.',
+    image: '',
+  },
+  {
+    id: 'creative-coders',
+    title: 'Runner-Up – Creative Coders',
+    org: 'SNS College of Engineering (Unstop)',
+    year: '2024',
+    category: 'Competition Win',
+    highlight: 'Runner-Up',
+    summary:
+      'Secured Runner-Up in the Creative Coders competitive programming challenge hosted on Unstop.',
+    image: '',
+  },
+  {
+    id: 'eureka-iitb',
+    title: 'Shortlisted – EUREKA! 2024 Zonalist',
+    org: 'E-Cell, IIT Bombay',
+    year: 'Dec 2024',
+    category: 'National Recognition',
+    highlight: 'IIT Bombay',
+    summary:
+      'Shortlisted as a Zonalist in EUREKA! 2024, IIT Bombay’s flagship entrepreneurship and innovation competition.',
+    image: '',
+  },
+  {
+    id: 'national-hackathons',
+    title: 'National Hackathon Participant',
+    org: 'PEC Hacks 2.0 & Smart India Hackathon (SIH)',
+    year: '2024–2025',
+    category: 'Hackathons',
+    highlight: 'AI & IoT Builds',
+    summary:
+      'Built and pitched innovative AI and IoT-based engineering solutions at national-level hackathons including PEC Hacks 2.0 and Smart India Hackathon.',
+    image: '',
   },
 ]
 
