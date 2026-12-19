@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { allCertificates } from '../data/certificates'
-import { profile } from '../data/profile'
 import { ArrowUpRightIcon, AwardIcon, MoonIcon, SunIcon } from './Icons'
 import SpotlightCard from './SpotlightCard'
 
@@ -14,9 +13,21 @@ const CATEGORIES = [
   'Competitions & Soft Skills',
 ]
 
+const SPOTLIGHT_NAMES = new Set([
+  'Oracle Cloud Infrastructure 2025 Certified AI Professional',
+  'Oracle Cloud Infrastructure 2025 Certified Data Science Professional',
+  'Introduction to Internet of Things',
+  'Software Engineer Intern',
+])
+
 export default function CertificatePage({ theme, onToggleTheme, onBack, onOpenPalette }) {
   const [category, setCategory] = useState('All')
   const [query, setQuery] = useState('')
+
+  const spotlight = useMemo(
+    () => allCertificates.filter((c) => SPOTLIGHT_NAMES.has(c.name)),
+    []
+  )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -34,8 +45,7 @@ export default function CertificatePage({ theme, onToggleTheme, onBack, onOpenPa
     })
   }, [category, query])
 
-  const linkedCount = allCertificates.filter((c) => c.url).length
-  const authorityCount = new Set(allCertificates.map((c) => c.authority)).size
+  const showSpotlight = category === 'All' && !query.trim()
 
   return (
     <div className="cert-page">
@@ -50,10 +60,10 @@ export default function CertificatePage({ theme, onToggleTheme, onBack, onOpenPa
             }}
           >
             <span>←</span>
-            <span>Back to Portfolio</span>
+            <span>Back</span>
           </a>
 
-          <span className="cert-nav-title">Certificate Vault</span>
+          <span className="cert-nav-title">Certificates</span>
 
           <div className="nav-actions">
             <button
@@ -79,39 +89,68 @@ export default function CertificatePage({ theme, onToggleTheme, onBack, onOpenPa
 
       <main className="container cert-page-main">
         <div className="cert-hero">
-          <div className="section-kicker">Verified Credentials Archive</div>
-          <h1 className="cert-page-title">
-            All <span className="gradient-text">Certificates</span>
-          </h1>
-          <p className="cert-page-sub">
-            Complete archive of certifications, assessments, and learning milestones earned by{' '}
-            {profile.name} across AI, Cloud, Software Development, IoT, and Data Science.
-          </p>
-
-          <div className="cert-stats-row">
-            <div className="card cert-mini-stat">
-              <strong className="gradient-text">{allCertificates.length}</strong>
-              <span>Total Credentials</span>
+          <div className="cert-hero-top">
+            <div>
+              <div className="section-kicker">Credentials Archive</div>
+              <h1 className="cert-page-title">
+                All <span className="gradient-text">Certificates</span>
+              </h1>
             </div>
-            <div className="card cert-mini-stat">
-              <strong className="gradient-text">{linkedCount}</strong>
-              <span>Direct Certificate Links</span>
-            </div>
-            <div className="card cert-mini-stat">
-              <strong className="gradient-text">{authorityCount}</strong>
-              <span>Issuing Platforms</span>
+            <div className="cert-summary-pills">
+              <span className="cert-summary-pill">
+                <strong>{allCertificates.length}</strong> Credentials
+              </span>
+              <span className="cert-summary-pill">
+                <strong>{new Set(allCertificates.map((c) => c.authority)).size}</strong> Platforms
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="cert-controls card">
+        {showSpotlight && (
+          <section className="cert-spotlight-section" aria-label="Top credentials">
+            <h2 className="cert-sub-heading">Top Credentials</h2>
+            <div className="cert-spotlight-grid">
+              {spotlight.map((cert) => (
+                <SpotlightCard as="article" key={cert.name} className="cert-spotlight-card">
+                  <div className="cert-spotlight-head">
+                    <span className="achievement-icon">
+                      <AwardIcon size={17} />
+                    </span>
+                    <div className="cert-spotlight-meta">
+                      <span className="cert-authority-pill">{cert.authority}</span>
+                      {cert.badge && <span className="cert-badge">{cert.badge}</span>}
+                    </div>
+                  </div>
+                  <h3>{cert.name}</h3>
+                  <div className="cert-spotlight-foot">
+                    <span className="cert-date">{cert.date}</span>
+                    {cert.url && (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cert-row-btn primary"
+                      >
+                        <span>View Certificate</span>
+                        <ArrowUpRightIcon size={14} />
+                      </a>
+                    )}
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="cert-toolbar">
           <div className="cert-search-wrap">
             <span className="cmd-prompt">&gt;_</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by title, Oracle, NPTEL, IBM, HackerRank, AI, IoT..."
+              placeholder="Search Oracle, NPTEL, IBM, HackerRank, AI, IoT..."
               aria-label="Search certificates"
             />
             {query && (
@@ -137,54 +176,65 @@ export default function CertificatePage({ theme, onToggleTheme, onBack, onOpenPa
           </div>
         </div>
 
-        <p className="cert-results-count">
-          Showing <strong>{filtered.length}</strong> of {allCertificates.length} certificates
-        </p>
+        <div className="cert-list-head">
+          <h2 className="cert-sub-heading">
+            {category === 'All' ? 'Complete Directory' : category}
+          </h2>
+          <span className="cert-results-count">
+            <strong>{filtered.length}</strong> of {allCertificates.length}
+          </span>
+        </div>
 
         {filtered.length === 0 ? (
           <div className="card cert-empty">
-            <p>No certificates matched &ldquo;{query}&rdquo;. Try another keyword or clear filters.</p>
+            <p>No certificates matched &ldquo;{query}&rdquo;.</p>
           </div>
         ) : (
-          <div className="cert-vault-grid">
-            {filtered.map((cert) => (
-              <SpotlightCard
-                as="article"
-                key={`${cert.name}-${cert.authority}-${cert.date}`}
-                className={`cert-vault-card ${cert.featured ? 'featured' : ''}`}
-              >
-                <div className="cert-vault-top">
-                  <span className="achievement-icon">
-                    <AwardIcon size={17} />
-                  </span>
-                  <div className="cert-vault-tags">
-                    <span className="cert-authority-pill">{cert.authority}</span>
-                    {cert.date && <span className="cert-date">{cert.date}</span>}
+          <div className="card cert-directory">
+            <ul className="cert-rows">
+              {filtered.map((cert, idx) => (
+                <li
+                  key={`${cert.name}-${cert.authority}-${cert.date}`}
+                  className="cert-row"
+                >
+                  <span className="cert-row-idx">{String(idx + 1).padStart(2, '0')}</span>
+
+                  <div className="cert-row-main">
+                    <div className="cert-row-title-wrap">
+                      <span className="cert-row-title">{cert.name}</span>
+                      {cert.badge && <span className="cert-badge">{cert.badge}</span>}
+                    </div>
+                    <div className="cert-row-sub">
+                      <span className="cert-authority-text">{cert.authority}</span>
+                      <span className="cert-sep" aria-hidden="true">·</span>
+                      <span>{cert.category}</span>
+                      {cert.date && (
+                        <>
+                          <span className="cert-sep" aria-hidden="true">·</span>
+                          <span className="cert-date">{cert.date}</span>
+                        </>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <h3>{cert.name}</h3>
-
-                <div className="cert-vault-meta">
-                  <span className="tag">{cert.category}</span>
-                  {cert.badge && <span className="cert-badge">{cert.badge}</span>}
-                </div>
-
-                {cert.url && (
-                  <div className="cert-vault-footer">
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-pill-action cert-view-btn"
-                    >
-                      <span>View Certificate</span>
-                      <ArrowUpRightIcon size={15} />
-                    </a>
+                  <div className="cert-row-action">
+                    {cert.url ? (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="cert-row-btn"
+                      >
+                        <span>View Certificate</span>
+                        <ArrowUpRightIcon size={14} />
+                      </a>
+                    ) : (
+                      <span className="cert-no-link">Offline</span>
+                    )}
                   </div>
-                )}
-              </SpotlightCard>
-            ))}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </main>

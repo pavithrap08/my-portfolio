@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { allCertificates } from '../data/certificates'
 import { certifications } from '../data/profile'
 import { ArrowUpRightIcon, AwardIcon } from './Icons'
 import SpotlightCard from './SpotlightCard'
@@ -63,11 +62,7 @@ export default function Certifications({ onOpenCertificates }) {
           ))}
         </div>
 
-        <div className="cert-cta-bar reveal">
-          <p>
-            Want to browse or open every individual credential? Explore the full archive of{' '}
-            <strong>{allCertificates.length} certificates</strong> with direct links.
-          </p>
+        <div className="cert-more-wrap reveal">
           <a
             href={certRoute}
             className="btn btn-primary"
