@@ -303,16 +303,16 @@ export const education = [
   },
   {
     institution: 'Kalaimagal Matriculation Higher Secondary School',
-    degree: 'Higher Secondary Certificate (HSC · Class XII)',
+    degree: 'Higher Secondary Certificate (HSC)',
     field: 'State Board',
-    period: 'May 2022',
+    period: 'Class XII · May 2022',
     metrics: ['Marks: 537 / 600', '89.5%'],
   },
   {
     institution: 'Kalaimagal Matriculation Higher Secondary School',
-    degree: 'Secondary School Leaving Certificate (SSLC · Class X)',
+    degree: 'Secondary School Leaving Certificate (SSLC)',
     field: 'State Board',
-    period: 'State Board',
+    period: 'Class X · 2020',
     metrics: ['Marks: 450 / 500', '90%'],
   },
 ]
