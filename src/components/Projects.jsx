@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { projects } from '../data/projects'
+import GitHubPulse from './GitHubPulse'
 import { ArrowUpRightIcon, GitHubIcon } from './Icons'
 import ProjectModal from './ProjectModal'
 import SpotlightCard from './SpotlightCard'
@@ -123,6 +124,8 @@ export default function Projects({ onOpenProjects }) {
             <ArrowUpRightIcon size={16} />
           </a>
         </div>
+
+        <GitHubPulse />
       </div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
