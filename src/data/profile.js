@@ -94,13 +94,13 @@ export const achievements = [
   {
     id: 'iste-best-student',
     title: 'ISTE Best Student Award – 2025',
-    org: 'Indian Society for Technical Education',
+    org: 'Indian Society for Technical Education (Tamil Nadu Section)',
     year: '2025',
     category: 'Academic Honor',
     highlight: 'Best Student',
     summary:
-      'Recognized for outstanding overall performance across academics, co-curricular, extracurricular, and ISTE activities.',
-    image: '', // Put photo in public/awards/ and set e.g. 'awards/iste.jpg'
+      'Recognized for outstanding overall performance across academics, co-curricular, extracurricular, and ISTE Chapter activities.',
+    image: 'awards/iste-best-student.jpg',
   },
   {
     id: 'nptel-honors',
