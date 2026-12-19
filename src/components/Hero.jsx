@@ -9,14 +9,14 @@ const FOCUS_ROLES = [
   'Aspiring AI Engineer',
   'Software Developer',
   'ECE Graduate & IoT Builder',
-  'Problem Solver (4,500+ Solved)',
+  'Problem Solver (5,000+ Solved)',
 ]
 
 const MARQUEE_ITEMS = [
   'AI & Machine Learning',
   'Java Spring Boot',
   'Angular & TypeScript',
-  '4,500+ Coding Problems Solved',
+  '5,000+ Problems Solved Across Platforms',
   'Top 1% NPTEL IoT',
   'Voice Accessibility',
   'ESP32 & Embedded Systems',
@@ -185,7 +185,7 @@ export default function Hero() {
 
               <div className="profile-mini-metrics">
                 <div>
-                  <strong className="gradient-text">4,500+</strong>
+                  <strong className="gradient-text">5,000+</strong>
                   <span>Problems</span>
                 </div>
                 <div>

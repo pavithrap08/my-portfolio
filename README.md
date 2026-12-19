@@ -6,7 +6,7 @@ Personal portfolio of **Pavithra P** — Electronics & Communication Engineering
 
 - **Hero & Branding**: Introduction, role identity, CTAs (*View My Projects*, *Download Resume*, *Let's Connect*), GitHub & LinkedIn links, and initials-based avatar card.
 - **About Me**: Structured into *My Journey*, *What I Explore*, and *What Drives Me*.
-- **Achievements & Highlights**: Animated stat cards (4,500+ problems solved, #50 SkillRack rank, 8.79/10 CGPA, Top 1% NPTEL IoT), awards, hackathons, and coding profiles.
+- **Achievements & Highlights**: Animated stat cards (5,000+ problems solved across platforms, #50 SkillRack rank, 8.79/10 CGPA, Top 1% NPTEL IoT), awards, hackathons, and coding profiles.
 - **Technical Skills**: Categorized badges with honest proficiency labels (*Working Knowledge*, *Familiar with*, *Exploring*).
 - **Projects**: Filterable cards featuring **Beyond Limits – Education for All** (Featured), Industrial Safety AI/IoT system, and **AgriLink**, each with an interactive *View Details* modal.
 - **Experience, Education & Certifications**: Vertical timelines and grouped certification cards.

@@ -62,8 +62,8 @@ export const profile = {
 
 export const achievementStats = [
   {
-    label: 'Coding Problems Solved',
-    target: 4500,
+    label: 'Problems Solved Across Platforms',
+    target: 5000,
     suffix: '+',
     decimals: 0,
     detail: 'Across SkillRack, LeetCode, GFG & HackerRank',

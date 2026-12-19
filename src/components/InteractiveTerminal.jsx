@@ -13,7 +13,7 @@ const COMMANDS = {
     'Stack: Java Spring Boot · Angular · Python · C++ · IoT',
   ],
   impact: [
-    '• 4,500+ coding problems solved (SkillRack Rank #50)',
+    '• 5,000+ coding problems solved across platforms (SkillRack Rank #50)',
     '• Top 1% NPTEL Introduction to IoT (Elite+ Gold, 93%)',
     '• ISTE Best Student Award 2025 & 2× SheCodes Winner',
   ],
