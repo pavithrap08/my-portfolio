@@ -13,9 +13,9 @@ const COMMANDS = {
     'Stack: Java Spring Boot · Angular · Python · C++ · IoT',
   ],
   impact: [
-    '• 5,000+ coding problems solved across platforms (SkillRack Rank #50)',
-    '• Top 1% NPTEL Introduction to IoT (Elite+ Gold, 93%)',
-    '• ISTE Best Student Award 2025 & 2× SheCodes Winner',
+    '• 5,000+ coding problems solved across platforms',
+    '• #1 SkillRack (2022–2026 Batch · #50 Overall) & #1 College Rank on GFG',
+    '• Top 1% NPTEL IoT (93%), ISTE Best Student 2025 & 2× SheCodes Winner',
   ],
   featured: [
     'Beyond Limits – Education for All',

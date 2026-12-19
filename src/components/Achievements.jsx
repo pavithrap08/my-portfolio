@@ -93,9 +93,9 @@ export default function Achievements() {
   }, [goNext, playing, hovered])
 
   const codingProfiles = [
-    { ...profile.socials.skillrack, badge: 'Rank #50' },
+    { ...profile.socials.skillrack, badge: '#1 Batch · #50 Overall' },
+    { ...profile.socials.gfg, badge: '#1 College' },
     { ...profile.socials.leetcode, badge: 'Pavi_08' },
-    { ...profile.socials.gfg, badge: 'GFG' },
     { ...profile.socials.hackerrank, badge: 'h22104110' },
   ]
 
