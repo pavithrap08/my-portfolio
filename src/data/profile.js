@@ -105,13 +105,14 @@ export const achievements = [
   {
     id: 'nptel-honors',
     title: 'NPTEL Discipline Star, Domain Scholar & Motivated Learner',
-    org: 'NPTEL · Computer Science & Programming',
-    year: '2025',
+    org: 'NPTEL · Computer Science & Programming (IIT Madras)',
+    year: 'Oct 2025',
     category: 'Academic Honor',
-    highlight: 'Top 1% IoT · 93%',
+    highlight: 'Domain Scholar · Top 1% IoT',
     summary:
-      'Honored as NPTEL Discipline Star (Computer Science), Domain Scholar (Programming), and Motivated Learner — including Elite+ Gold Top 1% in Introduction to IoT.',
-    image: '',
+      'Honored as NPTEL Discipline Star (Computer Science), Domain Scholar in Programming (6 courses completed), and Motivated Learner — including Elite+ Gold Top 1% (93%) in Introduction to IoT.',
+    image: 'awards/nptel-domain.jpg',
+    fit: 'contain',
   },
   {
     id: 'shecodes-winner',

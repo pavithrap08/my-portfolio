@@ -1154,6 +1154,12 @@ input:focus-visible {
   object-position: center 25%;
 }
 
+.award-photo.contain {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.75rem;
+}
+
 .award-visual-stage {
   position: relative;
   width: 100%;

@@ -127,7 +127,7 @@ export default function Achievements() {
                   <img
                     src={base + current.image}
                     alt={current.title}
-                    className="award-photo"
+                    className={`award-photo ${current.fit === 'contain' ? 'contain' : ''}`}
                   />
                 ) : (
                   <div className="award-visual-stage" aria-hidden="true">
