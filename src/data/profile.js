@@ -128,12 +128,12 @@ export const achievements = [
     id: 'beyond-limits-paper',
     title: 'Second Prize – Paper Presentation (Beyond Limits)',
     org: 'Sri Sairam Engineering College',
-    year: '2024–2025',
+    year: 'Sep 2024',
     category: 'Competition Win',
     highlight: '2nd Prize',
     summary:
       'Awarded Second Prize for presenting Beyond Limits, an AI-powered inclusive education platform for specially-abled learners.',
-    image: '',
+    image: 'awards/beyond-limits-sairam.jpg',
   },
   {
     id: 'creative-coders',
