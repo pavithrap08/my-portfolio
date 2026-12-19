@@ -32,11 +32,11 @@ export default function ProjectModal({ project, onClose }) {
     >
       <div className="modal-card card">
         {project.image && (
-          <div className="modal-cover">
+          <div className={`modal-cover ${project.imageFit === 'contain' ? 'contain' : ''}`}>
             <img
               src={base + project.image}
               alt={project.title}
-              style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+              className={project.imageFit === 'contain' ? 'img-contain' : ''}
             />
           </div>
         )}

@@ -34,12 +34,12 @@ export default function Projects({ onOpenProjects }) {
               key={p.id}
               className={`project-card ${p.featured ? 'project-featured' : ''}`}
             >
-              <div className="project-thumb">
+              <div className={`project-thumb ${p.imageFit === 'contain' ? 'thumb-contain' : ''}`}>
                 <img
                   src={base + p.image}
                   alt={p.title}
                   loading="lazy"
-                  style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+                  className={p.imageFit === 'contain' ? 'img-contain' : ''}
                 />
                 {p.featured && <span className="featured-pill">★ Featured Project</span>}
                 {p.period && <span className="project-period-pill">{p.period}</span>}
