@@ -175,13 +175,13 @@ export const achievements = [
   },
   {
     id: 'national-hackathons',
-    title: 'National Hackathon Participant',
+    title: 'National Hackathon Participant – Beyond Limits & SIH',
     org: 'PEC Hacks 2.0 (MLH · 36-Hr Hackathon) & Smart India Hackathon (SIH)',
     year: 'Dec 2024',
     category: 'Hackathons',
     highlight: '36-Hr MLH & SIH',
     summary:
-      'Built and pitched innovative AI and IoT solutions at national-level hackathons including PEC Hacks 2.0 (36-hour MLH hackathon at Panimalar Engineering College) and Smart India Hackathon.',
+      'Built and pitched Beyond Limits at PEC Hacks 2.0 (36-hour MLH hackathon at Panimalar Engineering College) and participated in Smart India Hackathon (SIH) with innovative AI and IoT solutions.',
     image: 'awards/pec-hacks-2.jpg',
     fit: 'contain',
   },
