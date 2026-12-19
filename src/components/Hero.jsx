@@ -169,7 +169,7 @@ export default function Hero() {
                   <div className="avatar-frame">
                     <img
                       src={base + profile.photo}
-                      alt={`Illustrated line-art character avatar of ${profile.name}`}
+                      alt={`${profile.name} — Professional Headshot`}
                       className="avatar-art"
                     />
                   </div>
