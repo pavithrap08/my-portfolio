@@ -176,13 +176,14 @@ export const achievements = [
   {
     id: 'national-hackathons',
     title: 'National Hackathon Participant',
-    org: 'PEC Hacks 2.0 & Smart India Hackathon (SIH)',
-    year: '2024–2025',
+    org: 'PEC Hacks 2.0 (MLH · 36-Hr Hackathon) & Smart India Hackathon (SIH)',
+    year: 'Dec 2024',
     category: 'Hackathons',
-    highlight: 'AI & IoT Builds',
+    highlight: '36-Hr MLH & SIH',
     summary:
-      'Built and pitched innovative AI and IoT-based engineering solutions at national-level hackathons including PEC Hacks 2.0 and Smart India Hackathon.',
-    image: '',
+      'Built and pitched innovative AI and IoT solutions at national-level hackathons including PEC Hacks 2.0 (36-hour MLH hackathon at Panimalar Engineering College) and Smart India Hackathon.',
+    image: 'awards/pec-hacks-2.jpg',
+    fit: 'contain',
   },
 ]
 
