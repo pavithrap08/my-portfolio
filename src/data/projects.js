@@ -158,6 +158,7 @@ export const projects = [
       'Embedded C',
     ],
     image: 'projects/esp32-hazard.jpg',
+    imagePosition: 'center 45%',
     live: '',
     github: '',
   },

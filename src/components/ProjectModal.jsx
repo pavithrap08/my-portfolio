@@ -37,6 +37,7 @@ export default function ProjectModal({ project, onClose }) {
               src={base + project.image}
               alt={project.title}
               className={project.imageFit === 'contain' ? 'img-contain' : ''}
+              style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
             />
           </div>
         )}

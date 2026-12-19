@@ -152,6 +152,7 @@ export default function ProjectsPage({ theme, onToggleTheme, onBack, onOpenPalet
                     alt={p.title}
                     loading="lazy"
                     className={p.imageFit === 'contain' ? 'img-contain' : ''}
+                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
                   />
                   {p.featured && <span className="featured-pill">★ Featured Project</span>}
                   {p.period && <span className="project-period-pill">{p.period}</span>}
