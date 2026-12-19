@@ -8,7 +8,8 @@ export const profile = {
   heroIntro:
     "I'm an Electronics and Communication Engineering graduate passionate about technology, programming, and solving real-world problems. I enjoy exploring the intersection of Artificial Intelligence and Software Engineering, turning ideas into practical solutions.",
   tagline: 'Build for a Cause. Innovate with Purpose.',
-  supportingTagline: 'Curious by nature. Engineer by choice. Problem solver by passion.',
+  supportingTagline:
+    'Engineering with curiosity — turning complex problems into human-first solutions.',
   location: 'Chennai, Tamil Nadu, India',
   email: 'mailp2pavi@gmail.com',
   // Served from public/resume.pdf
