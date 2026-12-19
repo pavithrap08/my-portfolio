@@ -29,6 +29,7 @@ export const projects = [
       'Generative AI',
     ],
     image: 'projects/beyond-limits.jpg',
+    imagePosition: 'top center',
     live: '',
     github: 'https://github.com/22104110Pavi/Beyond_Limits',
   },

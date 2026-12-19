@@ -35,7 +35,12 @@ export default function Projects({ onOpenProjects }) {
               className={`project-card ${p.featured ? 'project-featured' : ''}`}
             >
               <div className="project-thumb">
-                <img src={base + p.image} alt={p.title} loading="lazy" />
+                <img
+                  src={base + p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+                />
                 {p.featured && <span className="featured-pill">★ Featured Project</span>}
                 {p.period && <span className="project-period-pill">{p.period}</span>}
               </div>
