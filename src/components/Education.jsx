@@ -12,7 +12,7 @@ export default function Education() {
         </h2>
         <ol className="timeline">
           {education.map((item) => (
-            <li key={item.institution} className="timeline-item reveal">
+            <li key={item.institution + item.degree} className="timeline-item reveal">
               <span className="timeline-dot" aria-hidden="true" />
               <SpotlightCard as="article" className="timeline-card">
                 <div className="timeline-meta">
