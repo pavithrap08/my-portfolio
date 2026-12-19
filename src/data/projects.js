@@ -31,7 +31,7 @@ export const projects = [
     image: 'projects/beyond-limits.jpg',
     imageFit: 'contain',
     live: '',
-    github: 'https://github.com/22104110Pavi/Beyond_Limits',
+    github: 'https://github.com/pavithrap08/beyond_limits_v2.0',
   },
   {
     id: 'safety-management',
@@ -63,7 +63,7 @@ export const projects = [
     ],
     image: 'projects/safety-ai.jpg',
     live: '',
-    github: '',
+    github: 'https://github.com/pavithrap08/Centralised_Dashboard',
     video: 'https://youtu.be/GK_fcQjaBcg',
   },
   {
@@ -121,15 +121,16 @@ export const projects = [
     tags: [
       'Java',
       'Spring Boot',
+      'Selenium',
+      'REST-Assured',
       'Spring Data JPA',
       'Multithreading',
       'REST APIs',
       'Analytics Dashboard',
-      'CSV Reporting',
     ],
     image: 'projects/regression-suite.jpg',
     live: '',
-    github: '',
+    github: 'https://github.com/pavithrap08/automation-framework',
   },
   {
     id: 'esp32-hazard',
@@ -161,7 +162,7 @@ export const projects = [
     image: 'projects/esp32-hazard.jpg',
     imagePosition: 'center 45%',
     live: '',
-    github: '',
+    github: 'https://github.com/pavithrap08/Real-time-Safety-and-Hazard-Monitoring-System',
   },
   {
     id: 'iot-weather',
@@ -183,7 +184,7 @@ export const projects = [
     tags: ['Arduino', 'IoT Sensors', 'ThingSpeak', 'Air Quality', 'Embedded Systems'],
     image: 'projects/iot-weather.jpg',
     live: '',
-    github: '',
+    github: 'https://github.com/pavithrap08/Iot_Based_Weather_Reporting_System',
     video: 'https://youtu.be/92kDymXa2Qw',
   },
 ]
