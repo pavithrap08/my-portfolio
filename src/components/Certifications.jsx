@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { certifications } from '../data/profile'
-import { ArrowUpRightIcon, AwardIcon } from './Icons'
+import { AwardIcon } from './Icons'
 import SpotlightCard from './SpotlightCard'
 
 export default function Certifications() {
@@ -48,20 +48,12 @@ export default function Certifications() {
                   <li key={cert.title} className="cert-item">
                     <div className="cert-item-main">
                       <span className="cert-title">{cert.title}</span>
-                      {cert.badge && <span className="cert-badge">{cert.badge}</span>}
+                      <div className="cert-sub-row">
+                        {cert.issuer && <span className="cert-meta">{cert.issuer}</span>}
+                        {cert.date && <span className="cert-date">{cert.date}</span>}
+                        {cert.badge && <span className="cert-badge">{cert.badge}</span>}
+                      </div>
                     </div>
-                    {cert.url && (
-                      <a
-                        href={cert.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="cert-link"
-                        aria-label={`Verify ${cert.title}`}
-                      >
-                        <span>Verify</span>
-                        <ArrowUpRightIcon size={14} />
-                      </a>
-                    )}
                   </li>
                 ))}
               </ul>

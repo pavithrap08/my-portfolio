@@ -1973,13 +1973,31 @@ a.profile-chip:hover {
   color: var(--text);
 }
 
+.cert-sub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.cert-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.cert-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--accent-text);
+}
+
 .cert-badge {
   align-self: flex-start;
-  padding: 0.22rem 0.68rem;
+  padding: 0.18rem 0.62rem;
   border-radius: 999px;
   background: var(--gradient);
   color: #ffffff;
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   font-weight: 600;
 }
 

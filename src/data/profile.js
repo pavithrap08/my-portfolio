@@ -254,35 +254,137 @@ export const education = [
 
 export const certifications = [
   {
+    provider: 'Oracle & Microsoft',
+    items: [
+      {
+        title: 'Oracle Cloud Infrastructure 2025 Certified AI Professional',
+        issuer: 'Oracle',
+        date: 'Oct 2025',
+        badge: 'OCI Certified',
+      },
+      {
+        title: 'Oracle Cloud Infrastructure 2025 Certified Data Science Professional',
+        issuer: 'Oracle',
+        date: 'Sep 2025',
+        badge: 'OCI Certified',
+      },
+      {
+        title: 'Career Essentials in Generative AI',
+        issuer: 'Microsoft & LinkedIn',
+        date: 'Nov 2026',
+        badge: '',
+      },
+      {
+        title: 'Introduction to Generative AI',
+        issuer: 'Coursera',
+        date: 'Feb 2024',
+        badge: '',
+      },
+    ],
+  },
+  {
     provider: 'NPTEL',
     items: [
       {
         title: 'Introduction to Internet of Things',
+        issuer: 'NPTEL',
+        date: 'Nov 2024',
         badge: 'Elite+ Gold · 93% · Top 1%',
-        url: '',
       },
-      { title: 'Introduction to Machine Learning', badge: '', url: '' },
-      { title: 'Programming in Modern C++', badge: '', url: '' },
-      { title: 'Database Management System', badge: '', url: '' },
-      { title: 'The Joy of Computing Using Python', badge: '', url: '' },
+      {
+        title: 'Introduction to Machine Learning',
+        issuer: 'NPTEL',
+        date: 'May 2025',
+        badge: '',
+      },
+      {
+        title: 'Programming in Modern C++',
+        issuer: 'NPTEL',
+        date: 'May 2025',
+        badge: '',
+      },
+      {
+        title: 'Database Management System',
+        issuer: 'NPTEL',
+        date: 'Oct 2024',
+        badge: '',
+      },
+      {
+        title: 'The Joy of Computing Using Python',
+        issuer: 'NPTEL',
+        date: 'May 2024',
+        badge: '',
+      },
     ],
   },
   {
-    provider: 'Infosys Springboard',
+    provider: 'IBM & Industry',
     items: [
-      { title: 'IoT Foundation Certification', badge: '', url: '' },
-      { title: 'Python Foundation Certification', badge: '', url: '' },
+      {
+        title: 'Python for Data Science, AI & Development',
+        issuer: 'IBM',
+        date: 'Jun 2025',
+        badge: '',
+      },
+      {
+        title: 'Data Science Methodology & Tools',
+        issuer: 'IBM',
+        date: 'Jun 2025',
+        badge: '',
+      },
+      {
+        title: 'MongoDB Basics for Students',
+        issuer: 'MongoDB',
+        date: 'Jun 2025',
+        badge: '',
+      },
+      {
+        title: 'Introduction to Cybersecurity',
+        issuer: 'Cisco',
+        date: 'Jul 2024',
+        badge: '',
+      },
+      {
+        title: 'Technical Support Fundamentals',
+        issuer: 'Google',
+        date: 'Oct 2025',
+        badge: '',
+      },
     ],
   },
   {
-    provider: 'Coursera',
+    provider: 'HackerRank & Core',
     items: [
-      { title: 'Google Technical Support Fundamentals', badge: '', url: '' },
-      { title: 'Introduction to Automotive Embedded Systems', badge: '', url: '' },
+      {
+        title: 'Software Engineer Intern',
+        issuer: 'HackerRank',
+        date: 'Mar 2026',
+        badge: 'Skill Certified',
+      },
+      {
+        title: 'Problem Solving (Intermediate)',
+        issuer: 'HackerRank',
+        date: 'Sep 2024',
+        badge: '',
+      },
+      {
+        title: 'SQL (Basics)',
+        issuer: 'HackerRank',
+        date: 'Oct 2024',
+        badge: '',
+      },
+      {
+        title: 'Java (Basics) & Python (Basics)',
+        issuer: 'HackerRank',
+        date: '2023',
+        badge: '',
+      },
+      {
+        title: 'IoT & Python Foundation Certifications',
+        issuer: 'Infosys Springboard',
+        date: '2024',
+        badge: '',
+      },
     ],
-  },
-  {
-    provider: 'IBM',
-    items: [{ title: 'Python for Data Science, AI & Development', badge: '', url: '' }],
   },
 ]
