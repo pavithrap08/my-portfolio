@@ -4,7 +4,7 @@ import { profile } from '../data/profile'
 const COMMANDS = {
   whoami: [
     'Pavithra P — Aspiring AI Engineer & Software Developer',
-    'B.E. Electronics & Communication Engineering (CGPA 8.79/10)',
+    'B.E. Electronics & Communication Engineering',
     'Location: Chennai, Tamil Nadu, India',
   ],
   focus: [

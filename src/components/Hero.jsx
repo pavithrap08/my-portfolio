@@ -175,7 +175,7 @@ export default function Hero() {
                   </div>
                 )}
                 <div className="profile-id-meta">
-                  <span className="id-chip">ECE &apos;26 · CGPA 8.79</span>
+                  <span className="id-chip">B.E. ECE &apos;26</span>
                   <p className="profile-card-name">{profile.name}</p>
                   <p className="profile-card-title">{profile.professionalTitle}</p>
                 </div>
