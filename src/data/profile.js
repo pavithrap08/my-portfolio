@@ -140,13 +140,14 @@ export const achievements = [
   {
     id: 'creative-coders',
     title: 'Runner-Up – Creative Coders',
-    org: 'SNS College of Engineering (Unstop)',
-    year: '2024',
+    org: 'SNS College of Engineering (SNSCE), Coimbatore · Unstop',
+    year: 'Aug 2024',
     category: 'Competition Win',
     highlight: 'Runner-Up',
     summary:
-      'Secured Runner-Up in the Creative Coders competitive programming challenge hosted on Unstop.',
-    image: '',
+      'Secured Runner-Up as Team SuperNova in the Creative Coders competition organized by SNS College of Engineering (SNSCE), Coimbatore.',
+    image: 'awards/creative-coders-snsce.png',
+    fit: 'contain',
   },
   {
     id: 'eureka-iitb',
