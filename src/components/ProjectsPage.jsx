@@ -195,6 +195,17 @@ export default function ProjectsPage({ theme, onToggleTheme, onBack, onOpenPalet
                         <span>GitHub</span>
                       </a>
                     )}
+                    {p.video && (
+                      <a
+                        href={p.video}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-link subtle"
+                      >
+                        <span>Watch Demo</span>
+                        <ArrowUpRightIcon size={15} />
+                      </a>
+                    )}
                     {p.live && (
                       <a
                         href={p.live}

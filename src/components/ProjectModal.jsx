@@ -90,7 +90,7 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {(project.github || project.live) && (
+        {(project.github || project.live || project.video) && (
           <div className="modal-footer">
             {project.github && (
               <a
@@ -101,6 +101,17 @@ export default function ProjectModal({ project, onClose }) {
               >
                 <GitHubIcon size={17} />
                 <span>View on GitHub</span>
+              </a>
+            )}
+            {project.video && (
+              <a
+                href={project.video}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <span>Watch YouTube Demo</span>
+                <ArrowUpRightIcon size={16} />
               </a>
             )}
             {project.live && (

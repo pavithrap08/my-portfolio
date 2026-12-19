@@ -183,5 +183,6 @@ export const projects = [
     image: 'projects/iot-weather.jpg',
     live: '',
     github: '',
+    video: 'https://youtu.be/92kDymXa2Qw',
   },
 ]
