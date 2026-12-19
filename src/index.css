@@ -631,19 +631,19 @@ input:focus-visible {
 }
 
 .avatar-frame {
-  padding: 2.5px;
-  border-radius: 22px;
+  padding: 3px;
+  border-radius: 26px;
   background: var(--gradient);
-  width: 116px;
-  height: 116px;
+  width: 148px;
+  height: 148px;
   flex-shrink: 0;
-  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .avatar-art {
   width: 100%;
   height: 100%;
-  border-radius: 19.5px;
+  border-radius: 23px;
   object-fit: cover;
   object-position: center 14%;
   background: #0b111b;
@@ -2858,6 +2858,19 @@ a.profile-chip:hover {
 
   .hero {
     padding: 6.2rem 0 3.5rem;
+  }
+
+  .profile-top {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-id-meta {
+    align-items: center;
+  }
+
+  .id-chip {
+    align-self: center;
   }
 
   .about-cards,
