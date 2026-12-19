@@ -1,23 +1,15 @@
 # Pavithra P — Developer Portfolio
 
-Personal portfolio of **Pavithra P** — Electronics & Communication Engineering graduate passionate about **AI and Software Development**. Built with React + Vite, styled with a blue and purple palette, and supporting both dark and light themes.
+Personal portfolio of **Pavithra P** — Electronics & Communication Engineering graduate passionate about **AI and Software Development**. Built with React + Vite, styled in an **Obsidian Black & Sky Blue** palette with full dark and light mode support.
 
-## Highlights
+## Features
 
-- **Hero & Branding**: Introduction, role identity, CTAs (*View My Projects*, *Download Resume*, *Let's Connect*), GitHub & LinkedIn links, and initials-based avatar card.
-- **About Me**: Structured into *My Journey*, *What I Explore*, and *What Drives Me*.
-- **Achievements & Highlights**: Animated stat cards (5,000+ problems solved across platforms, #50 SkillRack rank, 8.79/10 CGPA, Top 1% NPTEL IoT), awards, hackathons, and coding profiles.
-- **Technical Skills**: Categorized badges with honest proficiency labels (*Working Knowledge*, *Familiar with*, *Exploring*).
-- **Projects**: Filterable cards featuring **Beyond Limits – Education for All** (Featured), Industrial Safety AI/IoT system, and **AgriLink**, each with an interactive *View Details* modal.
-- **Experience, Education & Certifications**: Vertical timelines and grouped certification cards.
-- **Contact**: Direct `mailto:` link, one-click email copy, and social links.
-
-## Updating Content & Assets
-
-- `src/data/profile.js` — profile info, bio, achievements, skills, experience, education, certifications.
-- `src/data/projects.js` — projects, contributions, tags, and links (`github` / `live` buttons appear automatically when URLs are added).
-- **Resume PDF**: place at `public/resume.pdf` and set `resume: 'resume.pdf'` in `src/data/profile.js`.
-- **Profile Photo**: place at `public/profile.jpg` and set `photo: 'profile.jpg'` in `src/data/profile.js`.
+- **Interactive Neural-Glass Hero**: Live cursor-reactive neural network canvas, 3D-tilt identity card, interactive developer console (`$ whoami`, `$ focus`, `$ impact`, `$ featured`, `$ vision`), 1-click resume PDF download, and direct links to GitHub, LinkedIn, LeetCode, SkillRack, GeeksforGeeks, and HackerRank.
+- **`Ctrl + K` Command Palette**: Instant keyboard/click navigation across sections, projects, `/projects`, `/certificate`, resume download, email copy, and theme switching.
+- **Dynamic Awards & Achievements Carousel**: Verified stats (`5,000+` problems solved, `#1` SkillRack 2022–2026 Batch, `#1` GFG College Rank, `Top 1%` NPTEL IoT) plus an auto-switching showcase of 8 real award photos & certificates.
+- **Projects & Dedicated `/projects` Showcase**: All 6 projects with real screenshots/hardware builds, GitHub links, YouTube live demos, search & domain filters, and interactive case-study modals.
+- **Certifications & Dedicated `/certificate` Vault**: Curated high-impact credentials on the homepage (Oracle OCI AI & Data Science, NPTEL, IBM, Microsoft, HackerRank) plus a searchable directory of all 62 certificates with direct **View Certificate** links.
+- **Experience, Education & Skills**: Vertical timelines (Cognizant, Infosys Springboard, Voltech Group, BSNL; B.E. ECE, HSC, SSLC) and honest proficiency-tagged skill cards.
 
 ## Scripts
 
@@ -31,5 +23,5 @@ npm run preview   # preview production build
 
 ## Deploy
 
-- **Vercel**: Import the GitHub repository on vercel.com (Vite is auto-detected; deploys on every push to `main`).
-- **GitHub Pages**: Repo **Settings → Pages → Source: GitHub Actions** (uses `.github/workflows/deploy.yml`).
+- **Vercel (recommended)**: Import `pavithrap08/my-portfolio` on vercel.com (uses `vercel.json` for `/projects` and `/certificate` SPA rewrites; deploys automatically on every push to `main`).
+- **GitHub Pages**: Enable **Settings → Pages → Source: GitHub Actions** (uses `.github/workflows/deploy.yml` with `404.html` SPA fallback).

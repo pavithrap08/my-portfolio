@@ -189,8 +189,8 @@ export default function Hero() {
                   <span>Problems</span>
                 </div>
                 <div>
-                  <strong className="gradient-text">#50</strong>
-                  <span>SkillRack</span>
+                  <strong className="gradient-text">#1</strong>
+                  <span>SkillRack &amp; GFG</span>
                 </div>
                 <div>
                   <strong className="gradient-text">Top 1%</strong>
