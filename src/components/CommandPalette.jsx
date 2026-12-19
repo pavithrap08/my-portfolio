@@ -19,6 +19,7 @@ export default function CommandPalette({
   onToggleTheme,
   onNavigateSection,
   onOpenCertificates,
+  onOpenProjects,
 }) {
   const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
@@ -42,6 +43,7 @@ export default function CommandPalette({
       { group: 'Navigate', label: 'Achievements & Stats', hint: '02', action: () => onNavigateSection('#achievements') },
       { group: 'Navigate', label: 'Technical Skills', hint: '03', action: () => onNavigateSection('#skills') },
       { group: 'Navigate', label: 'Projects Showcase', hint: '04', action: () => onNavigateSection('#projects') },
+      { group: 'Navigate', label: 'All Projects (/projects)', hint: 'Page', action: onOpenProjects },
       { group: 'Navigate', label: 'Experience Timeline', hint: '05', action: () => onNavigateSection('#experience') },
       { group: 'Navigate', label: 'Education', hint: '06', action: () => onNavigateSection('#education') },
       { group: 'Navigate', label: 'Certifications', hint: '07', action: () => onNavigateSection('#certifications') },
@@ -52,7 +54,11 @@ export default function CommandPalette({
         label: p.title,
         hint: p.filterGroup,
         action: () => {
-          onNavigateSection('#projects')
+          if (p.showOnHome) {
+            onNavigateSection('#projects')
+          } else {
+            onOpenProjects()
+          }
           setTimeout(() => {
             window.dispatchEvent(new CustomEvent('open-project', { detail: p.id }))
           }, 80)
@@ -139,7 +145,7 @@ export default function CommandPalette({
         action: () => window.open(profile.socials.hackerrank.url, '_blank', 'noreferrer'),
       },
     ],
-    [copied, onNavigateSection, onOpenCertificates, onToggleTheme, theme]
+    [copied, onNavigateSection, onOpenCertificates, onOpenProjects, onToggleTheme, theme]
   )
 
   const filtered = useMemo(() => {

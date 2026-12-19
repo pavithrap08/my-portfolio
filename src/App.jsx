@@ -11,17 +11,29 @@ import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import CommandPalette from './components/CommandPalette'
 import CertificatePage from './components/CertificatePage'
+import ProjectsPage from './components/ProjectsPage'
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '')
 
-function isCertificatePath(pathname) {
+function resolvePage(pathname) {
   const clean = pathname.replace(/\/+$/, '')
-  return (
+  if (
     clean === `${BASE_PATH}/certificate` ||
     clean === `${BASE_PATH}/certificates` ||
     clean === '/certificate' ||
     clean === '/certificates'
-  )
+  ) {
+    return 'certificate'
+  }
+  if (
+    clean === `${BASE_PATH}/projects` ||
+    clean === `${BASE_PATH}/project` ||
+    clean === '/projects' ||
+    clean === '/project'
+  ) {
+    return 'projects'
+  }
+  return 'home'
 }
 
 export default function App() {
@@ -31,18 +43,21 @@ export default function App() {
       (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
   )
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const [page, setPage] = useState(() =>
-    isCertificatePath(window.location.pathname) ? 'certificate' : 'home'
-  )
+  const [page, setPage] = useState(() => resolvePage(window.location.pathname))
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }, [])
 
   const openCertificates = useCallback(() => {
-    const target = `${BASE_PATH}/certificate`
-    window.history.pushState({}, '', target)
+    window.history.pushState({}, '', `${BASE_PATH}/certificate`)
     setPage('certificate')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  const openProjects = useCallback(() => {
+    window.history.pushState({}, '', `${BASE_PATH}/projects`)
+    setPage('projects')
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
@@ -61,9 +76,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const onPopState = () => {
-      setPage(isCertificatePath(window.location.pathname) ? 'certificate' : 'home')
-    }
+    const onPopState = () => setPage(resolvePage(window.location.pathname))
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
@@ -109,6 +122,13 @@ export default function App() {
           onBack={() => navigateHome('#certifications')}
           onOpenPalette={() => setPaletteOpen(true)}
         />
+      ) : page === 'projects' ? (
+        <ProjectsPage
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onBack={() => navigateHome('#projects')}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
       ) : (
         <>
           <Navbar
@@ -121,7 +141,7 @@ export default function App() {
             <About />
             <Achievements />
             <Skills />
-            <Projects />
+            <Projects onOpenProjects={openProjects} />
             <Experience />
             <Education />
             <Certifications onOpenCertificates={openCertificates} />
@@ -137,6 +157,7 @@ export default function App() {
           onToggleTheme={toggleTheme}
           onNavigateSection={(hash) => navigateHome(hash)}
           onOpenCertificates={openCertificates}
+          onOpenProjects={openProjects}
         />
       )}
     </>
