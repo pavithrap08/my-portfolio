@@ -163,14 +163,15 @@ export const achievements = [
   },
   {
     id: 'eureka-iitb',
-    title: 'Shortlisted – EUREKA! 2024 Zonalist',
+    title: 'EUREKA! 2024 Zonalist – Beyond Limits',
     org: 'E-Cell, IIT Bombay',
     year: 'Dec 2024',
     category: 'National Recognition',
-    highlight: 'IIT Bombay',
+    highlight: 'Top 600 / 25,000',
     summary:
-      'Shortlisted as a Zonalist in EUREKA! 2024, IIT Bombay’s flagship entrepreneurship and innovation competition.',
-    image: '',
+      'Selected among the Top 600 out of 25,000 registrations nationwide in the Zonal Round of EUREKA! 2024 hosted by E-Cell, IIT Bombay for Beyond Limits.',
+    image: 'awards/eureka-2024-iitb.jpg',
+    fit: 'contain',
   },
   {
     id: 'national-hackathons',
