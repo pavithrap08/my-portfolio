@@ -64,6 +64,7 @@ export const projects = [
     image: 'projects/safety-ai.jpg',
     live: '',
     github: '',
+    video: 'https://youtu.be/GK_fcQjaBcg',
   },
   {
     id: 'agrilink',
